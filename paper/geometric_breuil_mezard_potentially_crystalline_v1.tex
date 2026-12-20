@@ -1,0 +1,1181 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[unicode,colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\urlstyle{same}
+
+\hypersetup{
+  pdftitle={Geometric Breuil--M\'ezard Conjecture Proved in Every Dimension for Potentially Crystalline Lifts at Coprime Odd Primes},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\cO}{\mathcal O}
+\newcommand{\kappaF}{\mathbb F}
+\newcommand{\Sp}{\operatorname{Spec}}
+\newcommand{\Supp}{\operatorname{Supp}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\HT}{\mathrm{HT}}
+\newcommand{\crys}{\mathrm{crys}}
+\newcommand{\pst}{\mathrm{pst}}
+\newcommand{\cyc}{\operatorname{cyc}}
+\newcommand{\M}{\mathcal M}
+\newcommand{\Kc}{\mathcal K}
+\newcommand{\ww}{\varpi}
+\newcommand{\bt}{\widehat{\otimes}}
+\newcommand{\rh}{\bar\rho}
+\newcommand{\ts}{\vartheta}
+\newcommand{\HH}{\operatorname{Hom}}
+\newcommand{\red}{\operatorname{red}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\setlength{\emergencystretch}{2em}
+
+\title[Potentially Crystalline Geometric Breuil--M\'ezard]{Geometric Breuil--M\'ezard Conjecture Proved\\ in Every Dimension for Potentially Crystalline Lifts\\ at Coprime Odd Primes}
+\author{Dave Goel}
+\subjclass[2020]{Primary 11F80; Secondary 11F33, 11F70, 22E50}
+\keywords{Breuil--M\'ezard conjecture, Emerton--Gee stack, potentially crystalline Galois representations, Serre weights, definite unitary groups, patching}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25434124}{First version: December 20, 2026}.\footnotemark[1]\quad This version: December 20, 2026.
+\end{center}
+\vspace{0.25\baselineskip}
+
+\begin{abstract}
+For every $n\ge1$, odd prime $p\nmid n$ (that is, $p\nmid 2n$), and finite extension $K/\mathbb Q_p$,
+we prove the potentially crystalline geometric Breuil--M\'ezard conjecture
+for $\GL_n$. Unique effective integral cycles on the reduced Emerton--Gee
+stack give the special-fibre cycle of every regular labelled Hodge type
+and every inertial type, including wild types, with no tameness,
+small-weight, or genericity assumptions. This yields the framed
+cycle and Hilbert--Samuel formulas for all residual representations,
+including reducible ones.
+The key external input is the potential diagonalizability theorem of
+Dieulefait and Freitas (Theorem~1.1 of their December~19, 2026 preprint).
+We deduce a fixed-level Serre weight criterion (at a level hyperspecial
+away from $p$ except for an Iwahori subgroup at one auxiliary place) for
+definite unitary groups over a totally real field of degree divisible by
+four, with CM extension unramified at finite places and split above $p$,
+assuming adequacy, cyclotomic avoidance, and a polarized cuspidal
+automorphic lift unramified outside $p$ and potentially crystalline
+above $p$, as specified in Section~\ref{sec:weights}.
+For potentially semistable lifts we prove that the predicted virtual
+cycle for each generic monodromy partition is effective and bounded
+above by the actual cycle, identify the difference after taking a
+product with an auxiliary cycle, and deduce nonnegativity for the
+transferred weights of a central division algebra; general semistable
+equality remains open.\footnotemark[2]\textsuperscript{,}\footnotemark[3]
+\end{abstract}
+\footnotetext[1]{Public chronology (all times UTC): 2026-12-20, 01:02 UTC --- v1 (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25434124}{doi:10.5281/zenodo.25434124} (latest version at \href{https://doi.org/10.5281/zenodo.25434123}{doi:10.5281/zenodo.25434123});\\ GitHub (tag \texttt{v1}): \url{https://github.com/david44hello/paper_geometric-breuil-mezard-potentially-crystalline/tree/v1}}
+\footnotetext[2]{Lean formalization forthcoming.}
+\footnotetext[3]{Polished version of paper forthcoming.}
+
+\section{Introduction}
+
+\begin{itemize}
+\item We prove the potentially crystalline part of the geometric
+Breuil--M\'ezard conjecture for arbitrary rank $n\ge1$ and arbitrary
+ramification over any finite extension $K/\mathbb Q_p$, with $p\nmid 2n$.
+This gives the cycle and Hilbert--Samuel formulas for all residual
+representations, including reducible ones.
+\item We obtain a local criterion for the weights of a residual automorphic
+representation on a definite unitary group under the hypotheses of
+Section~\ref{sec:weights}.
+\item For nonzero monodromy we separate the predicted cycle of each
+generic Jordan type from a complementary effective cycle. This yields a
+criterion for equality and a test for the existence of automorphic
+points of that type. General semistable equality remains open here.
+\end{itemize}
+
+Throughout, positivity of cycles means coefficientwise nonnegativity.
+In particular a transferred weight can have zero cycle at a given
+residual representation.
+
+The global approach to Breuil--M\'ezard goes back to Kisin and
+Gee--Kisin \cite{GK}. Emerton--Gee \cite[\S5]{EG14} and
+Gee--Herzig--Savitt \cite[\S4]{GHS} explain how to recover local
+multiplicities from a patched module with full support. The key issue
+is to reach \emph{every} characteristic-zero component. In rank three,
+Bartlett, Le Hung and Levin \cite[Theorems~7.5 and 7.9]{BLL} achieve this
+for minimal regular weight and vary the inertial type, using a spanning
+theorem of Dotto. Here Dieulefait and Freitas \cite[Theorem~1.1]{DF}
+supply potential diagonalizability in every regular weight. We combine
+this input with the prescribed-component theorem of Bellovin--Gee
+\cite[Theorem~5.2.1]{BG}, retaining the original local fields.
+Variation of the algebraic weight then gives an integral unitriangular
+basis with trivial inertial type (Section~\ref{subsec:extraction},
+following \cite[Lemma~3.3.5]{GHS}). This lets us keep all other $p$-adic
+places fixed, even when their rings have several components or nonreduced
+special fibres.
+
+For the monodromy bound the issue is different. A virtual type isolates
+one partition by subtraction. Subtraction need not preserve a lower
+bound. We compute all the characteristic-zero ranks on the same set of
+components, invert the multiplicity matrix there, and only then pass to
+the special fibre.
+
+\subsection{Statement and conventions}
+Let $G_K$ be the absolute Galois group of $K$, $I_K$ its inertia group,
+$k$ the residue field and $\Kc=\GL_n(\cO_K)$. Coefficients are taken
+in sufficiently large finite extensions $E/\mathbb Q_p$, with integers
+$\cO$, uniformizer $\ww$ and residue field $\kappaF$. We make finite
+enlargements as necessary for each finite collection of data, or work
+with geometric components and their fields of definition.
+A Serre weight is an absolutely irreducible mod $p$ representation
+$\sigma$ of $\GL_n(k)$, inflated to $\Kc$. These are all the simple
+smooth mod $p$ representations of $\Kc$, since the reduction kernel is
+pro-$p$.
+
+Use \cite[\S\S1.9, 3.2]{GHS}, with geometric reciprocity and
+$\HT(\epsilon)=+1$. For each embedding $\kappa:K\hookrightarrow E$
+take $\lambda_{\kappa,1}\ge\cdots\ge\lambda_{\kappa,n}$ in $\mathbb Z$.
+The labelled Hodge--Tate numbers are
+$\lambda_{\kappa,i}+n-i$. Let $L_\lambda$ be a stable lattice in the
+tensor product of the corresponding irreducible algebraic representations,
+one for each embedding. Let $\tau$ be any finite-image inertial type
+extending to the Weil group. Take the crystalline type $\ts_0(\tau)$
+of \cite[Theorem~3.7]{CEGGPS}. It occurs with multiplicity one exactly
+for the smooth irreducibles with this inertial restriction and $N=0$.
+Put
+\[
+ m_\sigma(\lambda,\tau)=
+ [\red(L_\lambda\otimes_{\cO}\ts_0(\tau)^\circ):\sigma],
+\]
+where a circle denotes a stable lattice and $\red$ is reduction in
+the Grothendieck group. Semisimplified reduction is independent of lattices.
+
+Write $\mathcal X_{\rm red}$ for the reduced Emerton--Gee stack of
+rank $n$ representations of $G_K$ over $\overline{\mathbb F}_p$.
+Let $Z^{\crys}_{\lambda,\tau}$ be the top cycle of the special fibre
+of its potentially crystalline lifting stack with the indicated labelled
+numbers and type. In this terminology the lifting stack is the closed
+formal substack of the full Emerton--Gee stack of \cite[\S4.8]{EG23};
+in the negative cyclotomic convention of \cite[\S\S1.12, 8.2]{EG23},
+it corresponds to the labelled weights $-(\lambda_{\kappa,n+1-i}+i-1)$
+(use the signs of the actual numbers when passing between conventions).
+For a continuous residual representation $\rh$ let $R^\square_{\rh}$
+be its framed lifting ring and $R^{\crys}_{\rh}(\lambda,\tau)$ the reduced
+$\cO$-flat potentially crystalline quotient. We write $[A]_d$ or $[M]_d$
+for the $d$-cycle of a ring or module of dimension at most $d$, with
+coefficients the lengths at the dimension-$d$ primes. Put
+$d=n^2+[K:\mathbb Q_p]n(n-1)/2$.
+
+The following is the geometric form of \cite[Conjecture~3.2.4]{GHS}
+in its positive cyclotomic normalization. We take the stack and the
+passage to versal cycles from \cite[\S\S8.1, 8.3]{EG23}.
+
+\begin{theorem}\label{thm:bm}
+Suppose $p\nmid 2n$. There are unique effective integral cycles
+$Z_\sigma$ on the geometric irreducible components of
+$\mathcal X_{\rm red}$ such that for every $\lambda,\tau$
+\begin{equation}\label{eq:stack}
+ Z^{\crys}_{\lambda,\tau}
+ =\sum_\sigma m_\sigma(\lambda,\tau) Z_\sigma .
+\end{equation}
+For every $\rh$, writing $Z_\sigma(\rh)$ for the framed pullback,
+\begin{align}
+ [R^{\crys}_{\rh}(\lambda,\tau)/\ww]_d
+ &=\sum_\sigma m_\sigma(\lambda,\tau)Z_\sigma(\rh),\label{eq:framed}\\
+ e(R^{\crys}_{\rh}(\lambda,\tau)/\ww)
+ &=\sum_\sigma m_\sigma(\lambda,\tau)\mu_\sigma(\rh),
+ \qquad \mu_\sigma(\rh)=e(Z_\sigma(\rh)).\label{eq:numerical}
+\end{align}
+Here $e$ denotes Hilbert--Samuel multiplicity at the closed point,
+extended linearly to cycles. Zero rings contribute zero.
+\end{theorem}
+
+\paragraph{Comparison of normalizations.}
+When using \cite[\S1.8 and the discussion before Theorem~4.1]{CEGGPS},
+apply that construction to $s=\rho(1-n)$ with $\HT(\epsilon)=-1$.
+The numbers for $s$ are $-\lambda_{\kappa,i}+i-1$, or equivalently
+$\xi_{\kappa,j}+n-j$ with $\xi_\kappa=-w_0\lambda_\kappa$ and $w_0$
+the reversal. Its algebraic test representation is the dual of highest
+weight $\xi$, hence has highest weight $\lambda$. The twist has trivial
+Weil--Deligne inertia and preserves the Jordan blocks of $N$.
+Twisting lifts gives isomorphisms of framed rings, including the
+corresponding reduced flat quotients. Thus the test factor is
+$L_\lambda[1/p]\otimes\ts_0(\tau)$, while the automorphic coefficient
+is its dual. We use \cite[\S\S8.1, 8.3]{EG23} for the geometry with these
+labels. In the negative convention on the \emph{same} $\rho$, the
+descending Hodge tuple is the negative of the reversed positive tuple.
+For example in rank one over $\mathbb Q_p$, weight one with trivial
+inertia and weight zero with the Teichm\"uller lift of cyclotomic
+inertia both reduce to the character $u\mapsto\bar u$ on units.
+
+More explicitly, in the negative convention for $s$ the cycle indexed
+by the \emph{test} weight $\sigma$ is the transport of $Z_\sigma$
+under $\rh\mapsto\rh(1-n)$. If instead the index is the automorphic
+coefficient $\sigma^\vee$, this same transported cycle is indexed by
+$\sigma^\vee$. Equivalently one can use $s=\rho^\vee$ with negative
+sign. Its highest weight parameter is then $\lambda$ and its inertia
+is $\tau^\vee$. The test is $L_\lambda^\vee$ times the dual of
+$\ts_0(\tau)$, a type for $\tau^\vee$ by contragredience. The new test
+label $\sigma^\vee$ carries the pushforward of $Z_\sigma$ under duality.
+These translations specify both factors of the type. A bare change
+of Hodge--Tate sign with the same coefficient recipe would not suffice.
+
+\section{Automorphic points with prescribed components}\label{sec:global}
+
+We use the Galois normalization of \cite[\S1.8]{CEGGPS} in this section.
+Write $\epsilon$ for the cyclotomic character, of Hodge--Tate weight $-1$
+in this convention. For a CM field $F$ with maximal totally real subfield
+$F^+$ set
+\[
+  \delta=\delta_{F/F^+},\qquad \mu=\epsilon^{1-n}\delta^n .
+\]
+In the notation of \cite[\S5.1]{EG14}, write $\nu$ for the multiplier on
+$\mathcal G_n$ and $r_C$ for the $\mathrm{GL}_n$ projection over $G_F$ of
+a representation $r$ of $G_{F^+}$ whose inverse image of the identity
+component is $G_F$. Use the same convention for reductions. Throughout,
+$p\nmid 2n$. Coefficient fields may be enlarged by finite extensions.
+
+\begin{lemma}[Split globalization]\label{lem:globalization}
+Given a continuous $\bar s:G_K\to\mathrm{GL}_n(\overline{\mathbb F}_p)$,
+one can choose $F$ and $\bar r:G_{F^+}\to\mathcal G_n(\overline{\mathbb F}_p)$
+as above with the following properties.
+\begin{enumerate}
+\item $4\mid[F^+:\mathbb Q]$, $F/F^+$ is unramified at finite places,
+and every $v\mid p$ of $F^+$ splits. At a chosen $\tilde v\mid v$,
+$F_{\tilde v}\simeq K$ and $\bar r_C|_{G_{F_{\tilde v}}}\simeq\bar s$.
+\item $\bar r$ is unramified outside $p$ with multiplier $\bar\mu$.
+We may arrange that
+\[
+  \bar r_C(G_{F(\zeta_p)})=\bar r_C(G_F)=\mathrm{GL}_n(k_0)
+\]
+for a finite field $k_0$ of size greater than $3n$, with adequate image
+and $\zeta_p\notin F$.
+\item There is a lift $r^0$ of $\bar r$ of multiplier $\mu$,
+unramified outside $p$, which is potentially diagonalizably automorphic
+in the sense of \cite[\S2.1]{BLGGT}.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The regular potentially diagonalizable crystalline lift in
+\cite[Theorem~6.4.4]{EG23} supplies exactly the local hypothesis
+\cite[Conjecture~A.3]{EG14}. Use the construction of
+\cite[Proposition~A.2, Lemma~A.5, Proposition~A.6 and Corollary~A.7]{EG14},
+as in \cite[\S2.1]{CEGGPS}. We recall which data to keep.
+In Proposition~A.2 the image over the cyclotomic field in the
+$\mathrm{GL}_n$ projection is already the full group over a sufficiently
+large finite field. Lemma~A.5 supplies a lift of multiplier
+$\epsilon^{1-n}\delta^n$, unramified outside $p$ and regular potentially
+diagonalizable above $p$. Proposition~A.6 makes its restriction automorphic
+over a CM extension split completely at the places above $p$, disjoint
+from the composite of the residual field and the cyclotomic field over
+the initial CM field. Thus the local fields, the residual image over
+the cyclotomic field, and cyclotomic avoidance persist. The assertion
+about the image over the initial CM field itself uses the choice of
+coefficient field in Proposition~A.2, as explained in
+\cite[\S2.1]{CEGGPS}. The projection of $r^0$ to the component group
+of $\mathcal G_n$ (distinct from the multiplier $\mu$, which loses the
+quadratic character when $n$ is even) detects $F/F^+$ and gives the
+unramified assertion for $F/F^+$ away from $p$.
+
+If necessary, enlarge the totally real field by successive quadratic
+extensions split above $p$ and disjoint from the CM field together
+with its residual and cyclotomic extensions. At each step one can require
+ramification at a fresh unramified finite prime and positivity at every
+real place by weak approximation. This arranges the degree condition.
+Cyclic base change preserves cuspidality here: the residual restriction
+remains absolutely irreducible, ruling out induction from the quadratic
+extension. Equivalently, the base change of a cuspidal representation
+which splits into an isobaric sum would give a reducible restricted
+Galois representation. Here we use the globalization of
+\cite[Appendix~A]{EG14} in its stated prime range $p\nmid 2n$; for the
+adequate-image version of the automorphy lifting step in the last
+paragraph of its Proposition~A.6 see \cite[Theorem~1]{DG}, and for
+polarized descent see \cite[Lemmas~2.2.2 and 2.2.4]{BLGGT}.
+
+To check the polarization, start with automorphy of the projection
+$r_C^0$ alone. Its extension to $\mathcal G_n$ gives
+$(r_C^0)^c\simeq(r_C^0)^\vee\epsilon^{1-n}$, where $c$ is complex
+conjugation. At almost all places \cite[Theorem~2.1.1(2)]{BLGGT}
+therefore identifies the conjugate and contragredient local factors.
+Strong multiplicity one gives conjugate self-duality. We may now take
+the polarizing character to be $\delta^n$, trivial on norms with the
+required archimedean sign. Its corresponding multiplier is exactly
+$\mu$ by \cite[\S2.1]{BLGGT}. Local-global compatibility
+\cite[Theorem~1.1]{Car} (and local class field theory in rank one) gives
+zero monodromy above $p$, hence level potentially prime to $p$.
+This gives the asserted seed.
+\end{proof}
+
+\begin{lemma}[Prescribed components]\label{lem:prescribe}
+Suppose $F,\bar r$ satisfy the splitting, degree, multiplier and
+ramification conditions of Lemma~\ref{lem:globalization}, and the seed
+in part~(3) exists. It suffices for the image hypothesis that
+$\zeta_p\notin F$ and $\bar r_C|_{G_{F(\zeta_p)}}$ be absolutely
+irreducible with adequate image. The chosen local fields and residual
+representations may vary with $v$.
+At each $v\mid p$ choose any geometric irreducible component of the
+generic fibre of a framed potentially crystalline lifting ring for
+$\bar r_C|_{G_{F_{\tilde v}}}$ of regular Hodge type and specified
+inertial type. Then there is a lift $r$ of $\bar r$ of multiplier $\mu$,
+unramified outside $p$, realizing all these choices simultaneously.
+Its projection $r_C$ comes from a regular algebraic conjugate self-dual
+cuspidal representation $\Pi$ of $\mathrm{GL}_n(\mathbb A_F)$ unramified
+away from $p$.
+\end{lemma}
+
+\begin{proof}
+Apply \cite[Theorem~5.2.1]{BG} with $F'=F$ and $S$ the places above $p$
+and the infinite places. Indeed $\mu$ is de Rham and
+$\mu(c_v)=(-1)^{1-n}(-1)^n=-1$ at every real place. This is precisely
+the discrete series and odd condition of \cite[\S5.1]{BG}. At a split
+place that section identifies the fixed-multiplier polarized framed
+deformation problem with the full framed problem on the chosen side.
+In particular the choice on one side imposes no determinant restriction
+there. After enlarging coefficients to define the chosen components,
+use their reduced flat closures. The zero-monodromy locus is closed by
+\cite[Corollary~2.7.7]{Kis}. When nonempty it has the same pure dimension
+as the potentially semistable generic fibre by
+\cite[Theorems~3.3.4 and 3.3.8]{Kis}. Thus each of its components is
+a component of that fibre, as in the paragraph before
+\cite[Theorem~3.3.8 in the linked preprint]{BG}. Every chosen component
+is potentially diagonalizable by \cite[Theorem~1.1]{DF}. No extension
+of the prescribed local field is made in the lifting conclusion.
+
+The seed supplies the required automorphic lift with exactly this
+multiplier. Conclusion~(3) of \cite[Theorem~5.2.1]{BG} gives automorphy
+over $F$ itself. The polarizing character is again $\delta^n$, trivial
+after composition with the norm from $F$. This gives conjugate
+self-duality, and \cite[Theorem~2.1.1(2)]{BLGGT} gives unramifiedness
+of $\Pi$ away from $p$.
+\end{proof}
+
+\begin{lemma}[The ordered auxiliary localization]\label{lem:ordered}
+Use Lemma~\ref{lem:globalization} and the definite unitary group
+quasi-split at all finite places of \cite[\S2.3]{CEGGPS}.
+There is a single choice of its auxiliary place $v_1\nmid p$ and
+ordering of residual Frobenius eigenvalues for which every tuple in
+Lemma~\ref{lem:prescribe} occurs at the resulting localized level.
+The contribution of the associated $\Pi$ with its specified types
+and ordering has dimension one in characteristic zero.
+\end{lemma}
+
+\begin{proof}
+Take $v_1$ split in $F$ with $q=\mathrm N v_1\not\equiv1\bmod p$.
+Require that at a chosen $\tilde v_1$ the residual geometric
+Frobenius have distinct eigenvalues $\delta_1,\ldots,\delta_n$
+with no ratio $q^{\pm1}$ modulo $p$. Indeed, fix a nontrivial element
+of $\mathrm{Gal}(F(\zeta_p)/F)$, fixing the residue of $q$. By
+Lemma~\ref{lem:globalization}(2) one can prescribe the matrix in the
+$\mathrm{GL}_n$ projection independently. Each previously chosen
+entry excludes at most three elements of $k_0^\times$, so a diagonal
+matrix with the required entries exists. Apply Chebotarev to these
+joint data over $F^+$, using a normal closure and a choice of place
+above $v_1$. Use the upper Iwahori at $v_1$, hyperspecial level away
+from $p,v_1$, and the coefficient spaces at $p$ of
+\cite[\S2.3]{CEGGPS}. The auxiliary lifting ring is formally smooth
+and all its lifts are unramified by \cite[Lemma~2.5]{CEGGPS}.
+
+Take $\Pi$ from Lemma~\ref{lem:prescribe}. By
+\cite[Corollaire~5.3 and Th\'eor\`emes~5.4, 5.9]{Lab} it descends
+to this definite group with the indicated split local factors and
+spherical vectors at the finite inert places. To see the spherical
+condition explicitly, use the trace identity of
+\cite[Theorems~4.2 and 5.1, proof of Theorem~5.4]{Lab} after separation
+of the cuspidal base change $\Pi$. Here $[F^+:\mathbb Q]>1$.
+At every inert finite place take the hyperspecial idempotent. Its
+unramified transfer has nonzero twisted trace on the spherical line
+of $\Pi$, since the intertwiner preserves that line and is invertible.
+With the cohomological function at infinity and nonzero local traces
+at the split places, the right side is nonzero. Thus some summand on the
+unitary side survives all the hyperspecial projections. This gives
+the spherical descent to which the multiplicity-one assertion applies.
+The sign hypothesis $(*)$ holds by compactness at infinity, and the
+definite group is anisotropic modulo centre. At infinity the
+cohomological coefficient contributes as in \cite[Lemma~7.1.6]{EGH}.
+More explicitly, for local weights $\xi_{\kappa,i}+n-i$ in the
+negative cyclotomic convention, the algebraic factor of the test
+representation is $L_\xi^\vee$, and the smooth factor is
+$\sigma(\tau)$ for inertial type $\tau$. This follows from
+\cite[\S4, before Theorem~4.1]{CEGGPS} and \cite[Theorem~1.1]{Car}, with
+local class field theory in rank one. The automorphic coefficient is the
+dual of the test representation. The smooth multiplicity is one by
+\cite[Theorem~3.7]{CEGGPS}. This argument uses zero monodromy,
+with no tameness assumption.
+
+For clarity, let $\alpha_i$ be the geometric Frobenius eigenvalues of
+$r_C$ at $\tilde v_1$, indexed so that $\alpha_i$ reduces to $\delta_i$.
+The unramified local factor is an irreducible normalized principal
+series: the excluded ratios rule out reducibility. For any permutation
+$w$ the eigenvalues of the operators $T_{\tilde v_1}^{(j)}$ in
+\cite[\S2.3]{CEGGPS} on the corresponding Iwahori line are
+\[
+    q^{j(1-j)/2}\prod_{i=1}^{j}\alpha_{w(i)},\qquad 1\le j\le n .
+\]
+Indeed, in the induction ordered by $w$, evaluation at the identity
+gives a simultaneous eigenfunctional. Write $I$ for the upper Iwahori
+and $t_j$ for the diagonal with a uniformizer in the first $j$ positions
+and ones elsewhere. Then
+\[
+ I t_j I=\coprod_X
+ \begin{pmatrix}1_j&X\\0&1_{n-j}\end{pmatrix}t_j I ,
+\]
+where $X$ runs through lifts of the $j$ by $n-j$ matrices over the
+residue field. Indeed $I\cap t_j I t_j^{-1}$ is cut out in $I$ by
+vanishing of the upper right block modulo the uniformizer.
+The number of cosets is $q^{j(n-j)}$. Normalized
+induction contributes $q^{-j(n-j)/2}$, and the first $j$ inducing
+characters on the uniformizer give
+$q^{j(1-n)/2}\prod_{i\le j}\alpha_{w(i)}$ by local compatibility.
+All orderings give the same principal series. The $n!$ tuples are
+distinct even after reduction, since successive products recover
+the individual entries. Hence the eigenfunctionals form a basis
+of the dual of the $n!$-dimensional Iwahori invariants, by Bruhat
+decomposition. Localizing at the ordering fixed above retains exactly
+one line. The Hecke eigenvalues away from $p,v_1$ have the prescribed
+reduction by construction, so the resulting eigensystem lies in the
+localization used in \cite[\S2.3]{CEGGPS}.
+\end{proof}
+
+\section{The crystalline cycle calculation}\label{sec:cycles}
+
+\subsection{Products and specialization}
+We record the facts about completed tensor products used below.
+Work with complete local Noetherian algebras with the given finite
+residue field. Given finitely many reduced flat $\cO$-algebras of this
+kind we can enlarge $E$ so that all their component quotients are
+geometrically integral with respect to finite extensions of coefficients.
+We may do the same for the reduced special fibres. Indeed the normalization
+of a component domain is finite by excellence, and is local by completeness.
+Let $C$ be a flat component domain and $\widetilde C$ its normalization.
+The relative algebraic closure of $E$ in $\operatorname{Frac} C$
+is contained in $\widetilde C[1/p]$ by normality. As a field it
+injects into the residue field of any maximal ideal there. That residue
+field is finite over $E$ by finiteness over $C[1/p]$ and
+\cite[Lemma~3.3(1)]{BLGHT}. In the special-fibre case the constant
+field embeds in the finite residue field of the normalization itself.
+Choose a finite normal extension splitting the finitely many fields
+of constants. The resulting fraction-field factors are geometrically
+integral by separability and relative algebraic closure. Taking flat
+closures gives the assertion over $\cO$. One may first do this in characteristic
+zero and then extend the residue field. The special fibre after coefficient
+extension is the residue-field base change of the old one.
+
+For such flat factors, the components of the completed product over
+$\cO$ are exactly the tuples of components, by \cite[Lemma~3.3]{BLGHT}.
+Their relative dimensions add. We use the same assertion for products
+over $\kappaF$ after splitting. The maps from either component ring to
+the product component are faithfully flat, by flatness of the completed
+product over each factor and locality. In characteristic zero the reduced
+rings occurring here have reduced product after inverting $p$
+\cite[Corollary~A.2]{CEGGPS}. Flatness then gives reducedness over $\cO$.
+These assertions include added formal power series variables.
+
+For equidimensional factors on the special fibre, the product of cycles
+is defined on prime cycles by taking the top cycle of the completed
+product. We use the two identities
+\begin{align}
+ [A\bt_{\kappaF}B]_{a+b}&=[A]_a\times[B]_b,\label{eq:product}\\
+ [M/\ww M]_h&=\sum_D \operatorname{rank}_D(M)\,[\cO(D)/\ww]_h .
+ \label{eq:special}
+\end{align}
+Here $a,b$ are the respective dimensions. In the second line $M$ is
+a finite $\ww$-torsion-free module on a reduced flat ring of pure
+dimension $h+1$, $D$ runs through its irreducible components, and
+$\cO(D)$ denotes the component quotient. These are
+\cite[Lemma~2.2.14 and Proposition~2.2.13]{EG14}.
+Multiplication by a nonzero effective cycle in an independent factor
+reflects effectivity and is injective. Indeed, fixing any component of
+the second cycle with coefficient $b'>0$, the coefficient at its product
+with a component of the first cycle is $b'$ times the original coefficient.
+We always work after the indicated splitting, which is harmless since
+extension of the residue field detects equalities and signs of cycles.
+
+\subsection{One free local variable}
+Fix $\rh$ and put $\bar s=\rh(1-n)$. Use
+Lemma~\ref{lem:globalization} for $\bar s$, and designate one place
+$v_0\mid p$ of $F^+$. At every other place over $p$ fix the weight and
+inertial type of a regular potentially diagonalizable potentially
+crystalline lift of $\bar s$, as in \cite[\S2.3]{CEGGPS}. Take, for
+instance, the crystalline lift in \cite[Theorem~6.4.4]{EG23}. Use
+Lemma~\ref{lem:ordered} at the auxiliary place. In the choice of
+Taylor--Wiles primes one can use the corrected
+\cite[Proposition~7.1]{Thorne}. Here $\zeta_p\notin F$, the image
+is adequate, and the set of framed places is the whole finite set
+of the initial deformation problem. Put
+\[
+ R_\infty=R^\square_{\bar s}\bt_{\cO} A,\qquad
+ A=\left(\mathop{\widehat{\bigotimes}}_{v\mid p,\ v\ne v_0,\ \cO}
+       R_v^{\rm fix}\right)\bt_{\cO}R^\square_{\tilde v_1}
+                 [[x_1,\ldots,x_g]] .
+\]
+Here $R_v^{\rm fix}$ is the full fixed-type potentially crystalline ring.
+We use $R_\infty$ as an ambient ring. In
+\cite[\S\S2.4--2.8]{CEGGPS} the unrestricted local factor is replaced
+by its maximal reduced $\cO$-flat quotient. We view the patched modules
+as modules on our ambient ring by restriction of scalars along that
+surjection. Every reduced flat type quotient below factors through it.
+The auxiliary framed ring is formally smooth. In particular $A$ is nonzero,
+reduced and flat, its generic fibre is regular and its special fibre
+has pure dimension $a$, say. Identify the first factor with the framed
+ring of $\rh$ by the twist above. Set $h=d+a$, $A_0=A/\ww$, and
+\[
+ j(C)=C\times[A_0]_a .
+\]
+This maps $d$-cycles on the framed special fibre to $h$-cycles on
+$\Sp(R_\infty/\ww)$. In particular $j$ reflects signs.
+
+Here are the patching properties we need. With the notation of
+\cite[Proposition~2.10, Corollary~2.11 and Lemma~4.14]{CEGGPS}, let
+$M_\infty$ be the patched module and $S_\infty$ the regular patching
+power series ring of dimension $h+1$ with augmentation ideal
+$\mathfrak a$ over $\cO$. For a finite $\cO$-module $V$ with continuous
+$\Kc$-action put
+\[
+ \M(V)=M_\infty^{\rm right}\bt_{\cO[[\Kc]]} V,\qquad
+ m\cdot k=k^{-1}m .
+\]
+This is the covariant convention. For lattices it agrees with the
+dual-Hom construction there, as one sees by finite-level duality
+modulo $\ww^j$ and passage to the inverse limit. Because $M_\infty$
+is a finite projective $S_\infty[[\Kc]]$-module, $\M$ is exact and
+commutes with reduction. Indeed it is a summand of a finite sum of
+$S_\infty\bt_{\cO}V$. In particular the values on lattices are finite
+free over $S_\infty$, and the values on weights are finite free over
+$S_\infty/\ww$. The $S_\infty$-action factors through $R_\infty$.
+The dimension assertion is the dimension calculation of
+\cite[proof of Lemma~4.18]{CEGGPS}. Thus nonzero values on weights
+have dimension $h$, since the image algebra acting on such a module
+is finite over $S_\infty/\ww$ and contains it faithfully.
+
+\begin{proposition}\label{prop:patch}
+For $T=L_\lambda\otimes\ts_0(\tau)^\circ$ one has
+\begin{equation}\label{eq:patch}
+ [\M(T/\ww)]_h=j([R^{\crys}_{\rh}(\lambda,\tau)/\ww]_d).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Write $B=R^{\crys}_{\rh}(\lambda,\tau)\bt_{\cO}A$.
+By \cite[Lemmas~4.17--4.18]{CEGGPS}, $\M(T)$ is a module on
+$B$, with support a union of components, locally free of rank one
+on its support after inverting $p$. In that reference $B$ is the
+\emph{primed} ring. The unprimed ring is its quotient acting faithfully.
+If $B=0$ the assertion follows at once.
+
+To see that every component occurs, choose a component at $v_0$ and
+one at each other place over $p$. The remaining factors have a single
+component. Lemmas~\ref{lem:prescribe} and~\ref{lem:ordered} give a
+characteristic-zero automorphic eigenform at the fixed localized level
+with precisely these component conditions. Components are unchanged by
+the choices of compatible residual framings
+\cite[\S1.4, observation (1) after the definition of connection]{BLGGT}.
+The type at $v_0$ is tested on the dual
+coefficient $T^\vee$. The form therefore gives a point in the support of
+$(\M(T)/\mathfrak a)[1/p]$ by the argument of
+\cite[proof of Corollary~5.4]{CEGGPS}. Only the type and the existence of
+the automorphic point are needed here, independently of the genericity
+hypothesis in that corollary's Banach-space conclusion.
+
+For precision, this detects the whole tuple, even though
+\cite[Corollary~2.11]{CEGGPS} singles out one place in its statement.
+In the finite patching data of \cite[\S2.8, pp.~27--28]{CEGGPS} the map
+$\phi:R_\infty\to R_{\mathcal S}^{\rm univ}/\mathfrak d_N$ is a map of
+$R^{\rm loc}$-algebras and is surjective (also after precomposition
+with the ambient surjection),
+and the augmentation comparison $\psi$ is
+compatible with $\phi$. Taking limits gives the comparison over every
+factor of $R^{\rm loc}$ with the action through the global deformation
+ring. In particular the limit map to the global ring is surjective,
+by compactness and the compatible surjections modulo $\mathfrak d_N$.
+Evaluating at $T$ commutes with augmentation by the tensor
+description. After inverting $p$ its dual gives the algebraic automorphic
+forms with coefficient $T^\vee$ at $v_0$ and the fixed coefficients
+elsewhere. Thus the eigenform yields the specified tuple, up to the
+irrelevant framing choices. The generic fibre of $B$ is regular, so
+this point lies on a unique component. Varying the tuple proves full
+support. Equations~\eqref{eq:special} and~\eqref{eq:product} now give
+\eqref{eq:patch}.
+\end{proof}
+
+\subsection{Extraction over the integers}\label{subsec:extraction}
+For each Serre weight $\sigma_b$ choose an algebraic lift $\lambda_b$
+as in \cite[Example~3.3.3]{GHS}. At one lift of each residue embedding
+use the corresponding restricted highest weight, and put zero at the
+other lifts. The matrix
+$D_{b,c}=[\red L_{\lambda_b}:\sigma_c]$ is unitriangular in an ordering
+by \cite[Definition~3.3.4 and Lemma~3.3.5]{GHS}. In particular it has
+integral inverse. At trivial inertia the crystalline smooth type is
+trivial. Define, for each $c$,
+\[
+ C_c(\rh)=\sum_b (D^{-1})_{c,b}
+             [R^{\crys}_{\rh}(\lambda_b,1)/\ww]_d .
+\]
+Take a single construction for this finite list and any one further
+pair $(\lambda,\tau)$. By exactness and Proposition~\ref{prop:patch},
+\[
+ j(C_c(\rh))=[\M(\sigma_c)]_h,\qquad
+ j([R^{\crys}_{\rh}(\lambda,\tau)/\ww]_d)
+ =\sum_c m_{\sigma_c}(\lambda,\tau)[\M(\sigma_c)]_h .
+\]
+The first equality proves effectivity since $j$ reflects signs. The
+second proves the framed formula since $j$ is injective. This argument
+works with a finite coefficient field for each calculation. The
+displayed definition of $C_c$ uses only the fixed basis and commutes
+with coefficient extension by base change for the lifting rings
+\cite[\S1.12]{EG23}. In particular the cycles are independent of the
+chosen globalization.
+
+\begin{proof}[Proof of Theorem~\ref{thm:bm}]
+Use the same inverse matrix on the stack cycles, defining
+$Z_{\sigma_c}=\sum_b(D^{-1})_{c,b} Z^{\crys}_{\lambda_b,1}$.
+Their framed pullbacks are $C_c(\rh)$ by
+\cite[Proposition~4.8.10, Theorem~4.8.12 and (8.1.5)]{EG23}.
+Fix a geometric component. Its complement of the other components
+contains a nonempty open substack smooth over $\overline{\mathbb F}_p$.
+Indeed one can test this on a smooth atlas of the reduced stack, using
+generic smoothness of reduced schemes of finite type over a perfect field.
+Choose a geometric point of this open substack by taking an
+$\overline{\mathbb F}_p$-point of the atlas. Its image is a
+\emph{finite-type} point of the stack, with corresponding representation
+defined over a finite extension of the residue field. We enlarge the
+coefficients accordingly. We do not require the image to be closed on the
+stack, which would require semisimplicity by
+\cite[Theorem~6.6.3(1)--(2)]{EG23}. The framed calculation holds for
+every residual representation.
+
+At this point the framed pullback of the chosen reduced component
+is smooth in the formal sense and has multiplicity one. All other
+components have zero pullback, as in the coefficient test of
+\cite[\S8.3, (8.3.6) and Remark~8.3.7]{EG23}.
+Testing in this way proves effectivity and
+\eqref{eq:stack} coefficient by coefficient. The integral inverse forces
+uniqueness. Formula~\eqref{eq:numerical} follows from
+\eqref{eq:framed} by the associativity formula for multiplicities.
+\end{proof}
+
+Write $\cyc_{\rh}$ for the additive map from the Grothendieck group
+of mod $p$ representations of $\Kc$ sending $\sigma$ to $Z_\sigma(\rh)$.
+In particular
+\begin{equation}\label{eq:any}
+ [\M(V)]_h=j(\cyc_{\rh}([V]))
+\end{equation}
+for every finite-dimensional mod $p$ representation $V$.
+
+\section{Weights at a fixed definite unitary level}\label{sec:weights}
+
+We give a global consequence in the setting of
+\cite[\S\S5.1--5.5]{EG14}.  The local theorem allows us to use only
+crystalline lifts of algebraic weights in this application.
+
+Let $p\nmid 2n$.  Let $F/F^+$ be a CM extension unramified at every
+finite place, with $4\mid [F^+:\mathbb Q]$.  Suppose that every place in
+$S_p=\{v\mid p\}$ of $F^+$ splits in $F$, and choose $\tilde v$ above
+each such $v$.  Write $K_v=F_{\tilde v}$ and let $k_v$ be its residue field.
+Use the definite unitary group $G$ of \cite[\S5.2]{EG14}, quasi-split at
+all finite places, with the identifications at split places specified there.
+Write $\epsilon$ for the cyclotomic character and $\delta_{F/F^+}$
+for the quadratic character of $F/F^+$.
+
+Let $\bar r:G_{F^+}\to\mathcal G_n(\mathbb F)$ be unramified away from
+$p$, with inverse image of the identity component equal to $G_F$ and
+multiplier the reduction of $\mu=\epsilon^{1-n}\delta_{F/F^+}^{\,n}$.
+Write $\bar r_C$ for its $\mathrm{GL}_n$ coordinate on $G_F$.  Suppose
+that $\bar r_C|_{G_{F(\zeta_p)}}$ is absolutely irreducible with adequate
+image and that $\zeta_p\notin F^{\ker(\operatorname{ad}\bar r_C)}$.
+Assume a polarized automorphic lift of $\bar r$ of multiplier $\mu$
+coming from a regular algebraic conjugate self-dual cuspidal
+representation of $\mathrm{GL}_n(\mathbb A_F)$ unramified outside $p$
+and with potentially crystalline Galois representations at $p$.
+This supplies the seed for Lemma~\ref{lem:prescribe} since
+$\mu(c)=-1$ at every complex conjugation, and potential diagonalizability
+follows from \cite[Theorem~1.1]{DF}.
+
+Choose a place $v_1\nmid p$ split in $F$, with $Nv_1\not\equiv1\bmod p$
+and $\bar r_C(\operatorname{Frob}_{\tilde v_1})$ scalar.  This is
+possible by the cyclotomic assumption and Chebotarev.  (Note that this
+auxiliary level differs from the ordered localization with distinct
+residual eigenvalues in Sections~\ref{sec:global}--\ref{sec:cycles}:
+here we follow \cite[\S5.3]{EG14} with scalar residual Frobenius and
+retain the full $n!$-dimensional space of Iwahori invariants.)  Take the
+level $U$ of \cite[\S5.3]{EG14}, hyperspecial except for the Iwahori at
+$v_1$.  Let $\mathfrak m$ be the ideal of the abstract Hecke algebra away
+from $S_p\cup\{v_1\}$ defined by $\bar r_C$ as in
+\cite[Definition~5.3.1]{EG14}.
+For a coefficient module $V$ of $\prod_{v\mid p}\mathrm{GL}_n(\mathcal O_{K_v})$,
+$S(U,V)$ consists of functions on $G(F^+)\backslash G(\mathbb A_{F^+}^{\infty})$
+with $f(gu)=u_p^{-1}f(g)$ for $u\in U$.
+
+\begin{corollary}\label{cor:weights}
+Put $\bar\rho_v=(\bar r_C|_{G_{K_v}})(n-1)$ in the convention
+$\mathrm{HT}(\epsilon)=1$.  For a tuple of Serre weights $\sigma_v$ of
+$\mathrm{GL}_n(k_v)$, one has
+\[
+ S\Bigl(U,\mathop{\boxtimes}_{v\mid p}\sigma_v^\vee\Bigr)_{\mathfrak m}
+ \ne 0
+ \quad\Longleftrightarrow\quad
+ \bar\rho_v\in\operatorname{Supp} Z_{\sigma_v}
+ \quad\text{for all }v\mid p .
+\]
+Here the local cycles are those for the respective fields $K_v$.
+\end{corollary}
+
+\begin{proof}
+Enlarge the coefficient field as necessary for the finitely many weights
+below.  Index the Serre weights at $v$ by $a_v$, writing them as
+$\sigma_{a_v}$.  For each $b_v$ choose an algebraic lift
+$\lambda_{b_v}$ of $\sigma_{b_v}$ as in
+\cite[Example~3.3.3]{GHS}, and write $L_{b_v}$ for its lattice.
+The matrix
+\[
+ d^{(v)}_{b_v,a_v}=[L_{b_v}\otimes\mathbb F:\sigma_{a_v}]
+\]
+is unitriangular in an ordering by \cite[Definition~3.3.4 and
+Lemma~3.3.5]{GHS}.  Use the coefficient lattice
+$L_b=\boxtimes_{v\mid p}L_{b_v}^{\vee}$ in $S$.  In the global convention
+$\mathrm{HT}(\epsilon)=-1$ its highest weight at $v$ is
+$-w_0\lambda_{b_v}$, where $w_0$ reverses the coordinates.  Indeed,
+twisting a lift of $\bar\rho_v$ by $1-n$ and reversing the Hodge--Tate
+sign sends the labelled numbers $\lambda_{b_v,j}+n-j$ to
+$-\lambda_{b_v,j}+j-1$.  These are precisely the labelled numbers
+for $-w_0\lambda_{b_v}$ in reverse order at each embedding.
+Write $R_{v,b_v}$ for the framed crystalline lifting ring of
+$\bar r_C|_{G_{K_v}}$ with these numbers.  Twisting identifies it with
+the local ring for $\bar\rho_v$ of weight $\lambda_{b_v}$ and trivial
+inertial type.
+
+For every tuple of geometric generic components of the $R_{v,b_v}$,
+Lemma~\ref{lem:prescribe} supplies an automorphic lift meeting the tuple.
+The corresponding cuspidal representation is conjugate self-dual since
+$\mu|_{G_F}=\epsilon^{1-n}$.  It is unramified at $p$ by local-global
+compatibility \cite[Theorem~1.1]{Car} (and local class field theory for
+$n=1$), as the prescribed lifts are crystalline.  By definite
+unitary descent \cite[Th\'eor\`emes~5.4 and 5.9]{Lab}, using spherical
+test functions at the inert finite places, and the coefficient
+identification \cite[Lemma~7.1.6]{EGH}, it contributes to
+$S(U,L_b)_{\mathfrak m}[1/p]$.  Here compactness at infinity gives
+hypothesis $(*)$ of \cite[\S5]{Lab}, and the unitary group is quasi-split
+at all finite places.  In particular the seed itself supplies an
+automorphic Hecke ideal by the same descent with its own types
+\cite[Theorem~3.7]{CEGGPS}.
+The auxiliary lifting ring at $v_1$ is formally smooth
+\cite[\S5.3]{EG14}.  Thus the support condition of
+\cite[Lemma~5.5.1(1)]{EG14} holds.  If a local ring is zero, the condition
+is vacuous and the characteristic-zero space vanishes by
+\cite[Proposition~5.3.2]{EG14}.
+
+Apply the filtered patching construction of \cite[\S5.5]{EG14}
+simultaneously to these finitely many tuples, with the same corrected
+prime selection \cite[Proposition~7.1]{Thorne}. We recall precisely the
+part of the construction used here.  The auxiliary primes and framing
+variables depend on the residual global problem. At each $v\mid p$
+the maps to the framed global rings come from the same unrestricted
+local framed ring, with the same framings across the finite family.
+For the coefficient $L_b$ the action factors through the corresponding
+crystalline quotient. Its relative dimension when nonzero is
+$n^2+[K_v:\mathbb Q_p]n(n-1)/2$, and
+$\sum_{v\mid p}[K_v:\mathbb Q_p]=[F^+:\mathbb Q]$.
+Thus the dimension calculation and the patching up to
+\cite[Lemma~5.5.1]{EG14} apply with the separate local restrictions
+at the different places.  The subsequent specialization in
+\cite[Theorem~5.5.2]{EG14} to copies of one local problem is unnecessary.
+
+For each $a$ there is a common patched graded piece $M_\infty^a$
+for the constituent $\boxtimes_v\sigma_{a_v}^\vee$, independent of $b$
+and of the occurrence in the filtration.  It is finite free over
+$S_\infty/\varpi$ for the patching power series ring $S_\infty$, where
+$\varpi$ is a coefficient uniformizer (as in \cite[p.~17]{GK}; freeness
+holds over the reduced coefficient power series ring $S_\infty/\varpi$,
+since the filtration is taken after reduction and the graded pieces are
+killed by $\varpi$). The quotient of $M_\infty^a$ by the augmentation
+ideal is $S(U,\boxtimes_v\sigma_{a_v}^\vee)_{\mathfrak m}$ by the
+filtration compatibility in \cite[\S5.5]{EG14} and exactness at this
+sufficiently small level.  Hence its Hilbert--Samuel multiplicity $e_a$
+in the common ambient special fibre, taken in the patching dimension,
+is positive precisely when that space is nonzero.  Indeed, a nonzero
+piece has full dimension by freeness, and Nakayama detects its
+nonvanishing after augmentation.
+
+Put $D_{b,a}=\prod_v d^{(v)}_{b_v,a_v}$ and write
+$\mu_{a_v}(\bar\rho_v)$ for the Hilbert--Samuel multiplicity of the
+pullback of $Z_{\sigma_{a_v}}$ to the framed ring.  By
+\cite[Lemma~5.5.1(4) and the proof of Theorem~5.5.2]{EG14} and the
+local multiplicity formula,
+\[
+ \sum_a D_{b,a}e_a
+ = n!\prod_{v\mid p}e(R_{v,b_v}/\varpi)
+ = n!\sum_a D_{b,a}\prod_{v\mid p}\mu_{a_v}(\bar\rho_v).
+\]
+In the first equality the formal variables and auxiliary smooth factor
+have multiplicity one.  The factor $n!$ is the dimension of the Iwahori
+invariants at $v_1$ in characteristic zero. Indeed, every ratio of
+lifted Frobenius eigenvalues reduces to one, so none can be
+$(Nv_1)^{\pm1}$. Thus the unramified principal series is irreducible
+and the full Iwahori space has dimension $n!$.
+Since $D$ is a tensor
+product of unimodular matrices, this identity of integers gives
+$e_a=n!\prod_v\mu_{a_v}(\bar\rho_v)$, also when $p\mid n!$.
+The local multiplicities are nonnegative and are positive exactly on
+the supports in the statement by effectivity and
+\cite[\S8.3]{EG23}.  This proves the equivalence.
+\end{proof}
+
+\section{Bounds for individual monodromy types}\label{sec:mono}
+
+Keep $\rh,\lambda,\tau$ fixed. Write $R^{\pst}$ for the reduced flat
+framed potentially semistable ring of this type, allowing arbitrary
+monodromy. We keep the same twist when identifying it with a quotient
+of $R^\square_{\bar s}$. A Weil--Deligne representation with inertia
+$\tau$ has a nilpotent endomorphism $N$ commuting with inertia.
+On the multiplicity space of each irreducible inertia constituent record
+the partition given by the sizes of its Jordan blocks. Conjugate
+constituents under Frobenius have the same partition. Let $Q$ denote
+the resulting tuple, indexed by Frobenius orbits. A tuple is called
+zero-monodromy if every part is one.
+
+After splitting components, each irreducible component of
+$\Sp R^{\pst}[1/p]$ has a well-defined generic tuple. Indeed, the
+universal filtered module after a finite Galois extension has a monodromy
+operator \cite[Theorem~2.5.5, proof of Theorem~2.7.6 and
+Corollary~2.7.7]{Kis}, and the generic ranks of its powers on the
+isotypic summands determine these partitions. One may first use a
+common Tate twist to put all weights in the required interval.
+We dualize the contravariant period module of that reference to use
+covariant Weil--Deligne representations as in \cite[\S1.1.6]{Allen},
+and undo the twist. This labels inertia by the original constituents.
+Let $R_Q$ be the
+reduced flat closure, in the framed spectrum, of the union of components
+with generic tuple $Q$. In particular $R_Q=0$ for an absent tuple.
+This definition uses the generic value even at intersections of components.
+The rings $R^{\pst}$ and $R_Q$, when nonzero, have relative dimension $d$
+\cite[Theorems~2.7.6 and 3.3.4]{Kis}. See also \cite[\S4]{Dotto}.
+
+\paragraph{Virtual types.}
+For this fixed $\tau$ let $\ts_P$ be the characteristic-zero compact
+types indexed by the same tuples, as in
+\cite[Theorem~3.7 and Proposition~4.3]{Shotton}. We use the full
+multiplicities of \cite[Theorem~6.20 and Corollary~6.22]{Shotton},
+which can exceed one off the diagonal. We use only the
+characteristic-zero smooth representation theory in that reference,
+transported through an isomorphism of algebraically closed coefficient
+fields. For an irreducible generic smooth representation $\pi_Q$ with
+the given inertia and monodromy tuple $Q$, put
+\[
+ H_{P,Q}=\dim\HH_{\Kc}(\ts_P,\pi_Q).
+\]
+The representations $\ts_P$ are typical for the specified inertial class
+by \cite[Theorem~3.7(1)]{Shotton} (and the proof of
+\cite[Theorem~6.20]{Shotton}).
+The displayed integers depend only on $P,Q$ and form a product of
+Kostka matrices, unitriangular in a suitable order. The minimal type
+in the terminology of \cite[\S1.3]{Pyv} is the honest type with
+one part per orbit. It occurs in every generic member of this block.
+Define
+\[
+ \ts_Q^+=\sum_P (H^{-1})_{Q,P}\,[\ts_P],\qquad
+ B_Q=\cyc_{\rh}\bigl(\red(L_\lambda\otimes\ts_Q^+)\bigr),
+\]
+extending reduction linearly using lattices. Thus the multiplicity of
+$\ts_Q^+$ against $\pi_{Q'}$ is $\mathbf 1_{Q=Q'}$. In particular this
+specifies the direction of inversion without a convention on the order
+of partitions. In the single-orbit case these are Dotto's virtual test
+classes \cite[\S\S3--4]{Dotto}, with the type choices made there; we
+keep Shotton's and Dotto's (or Schneider--Zink's) compact-type
+constructions distinct, since no identification of all candidate types
+is needed and \eqref{eq:vis} below shows that $B_Q$ is independent of
+which admissible family of types is used.
+
+Use the patching data of Section~\ref{sec:cycles} (with its ordered
+auxiliary localization). Let
+$B=R^{\pst}\bt_{\cO}A$ and
+$M_P=\M(L_\lambda\otimes\ts_P^\circ)$.
+Call a component $D$ of $\Sp B$ supported if some $M_P$ is nonzero at
+its generic point. Write $Q(D)$ for the tuple on its local factor, and
+$[D_0]=[\cO(D)/\ww]_h$. All components here are horizontal.
+
+\begin{theorem}\label{thm:mono}
+For each tuple $Q$ one has
+\begin{equation}\label{eq:bound}
+             0\ \le\ B_Q\ \le\ [R_Q/\ww]_d
+\end{equation}
+coefficient by coefficient on the framed special fibre. More precisely,
+\begin{align}
+ j(B_Q)&=\sum_{\substack{Q(D)=Q\\D\ \mathrm{supported}}}[D_0],
+ \label{eq:vis}\\
+ j([R_Q/\ww]_d-B_Q)&=
+     \sum_{\substack{Q(D)=Q\\D\ \mathrm{unsupported}}}[D_0].
+ \label{eq:defect}
+\end{align}
+Consequently equality on the right in \eqref{eq:bound} is equivalent to
+support on every product component of generic tuple $Q$.
+\end{theorem}
+
+We first verify that the ranks can be computed at classical points.
+For purity in the next lemma we use absolute values under a single
+fixed isomorphism $\overline{\mathbb Q}_p\simeq\mathbb C$.
+
+\begin{lemma}\label{lem:pure}
+A pure Weil--Deligne point on a component of the local generic fibre
+has the generic monodromy tuple of that component.
+\end{lemma}
+\begin{proof}
+Pass to a finite Galois extension $L/K$ trivializing the inertial type.
+On one factor of the universal filtered module over the maximal unramified
+subfield of $L$, take the linear Frobenius $U$ obtained by iterating
+through the residue degree. Write $q_L$ for the residue cardinality.
+Choose the convention $UN=q_L^{-1}NU$, replacing Frobenius by its
+inverse if necessary. At a geometric point $z$ put
+$P_z(T)=\det(T-U_z)$. For $i\ge1$ set
+\[
+ g_i(z)=\deg\gcd(P_z(T),P_z(q_L^{-i}T)).
+\]
+Since $N^i$ maps the generalized eigenspace at $\alpha$ to the one at
+$q_L^{-i}\alpha$, its rank is at most $g_i(z)$, the sum over distinct
+$\alpha$ of the smaller of the two multiplicities. The latter is upper
+semicontinuous as the corank of a Sylvester matrix. At a specialization
+$x$ of the generic point $\eta$ we therefore have
+\[
+ \operatorname{rank} N_x^i\le\operatorname{rank} N_\eta^i
+        \le g_i(\eta)\le g_i(x).
+\]
+
+At a pure point $x$, Frobenius semisimplification preserves both the
+polynomial and $N$. The pure parameter restricted to $L$ is a sum of
+strings of eigenvalues with successive ratio $q_L^{-1}$ and with the
+same midpoint in logarithmic absolute value. On any one orbit under
+multiplication by $q_L$ these strings are nested intervals, including
+possible repetitions. Indeed the absolute values distinguish the elements
+of the orbit, and purity gives the same geometric mean for the two
+endpoints of every string. Thus the number of strings containing both
+$\alpha$ and $q_L^{-i}\alpha$ is the smaller multiplicity. Each contributes
+one to the corresponding rank. This gives equality throughout.
+The inertia projectors of the finite descent group split the module
+over a sufficiently large coefficient field and commute with $N$.
+Each individual rank can only drop at $x$. Since their sum does not
+drop, none does. Dividing by the dimensions of the inertia irreducibles
+recovers all the ranks on their multiplicity spaces.
+\end{proof}
+
+\begin{lemma}\label{lem:ranks}
+For every $P$ the module $M_P$ is finite on $B$, and
+\[
+ \operatorname{rank}_D M_P=
+ \begin{cases}
+ H_{P,Q(D)}&\text{if }D\text{ is supported},\\
+ 0&\text{otherwise}.
+ \end{cases}
+\]
+\end{lemma}
+\begin{proof}
+We give the common-point argument, extending the rank computation for
+the minimal type in \cite[Propositions~5.4--5.5]{Pyv}.
+By \cite[Lemma~5.1]{Pyv} the action on $M_P$ factors through $B$.
+For this assertion one only needs the fixed inertial condition. In the
+finite-level proof of \cite[Lemma~4.17(1)]{CEGGPS}, every
+characteristic-zero eigensystem containing the test type has the
+specified inertial restriction by typicality \cite[Theorem~3.7(1)]{Shotton}
+and local-global compatibility. Hence the potentially semistable ideal
+acts by zero, first at finite level by torsion freeness, then on the
+patched module by passage to the limit. This argument applies equally to
+the types of \cite[Definition~3.4 and Remark~3.7]{Dotto}.
+
+If $B=0$, every $M_P$ vanishes and the assertion is vacuous.
+Otherwise $B$ is reduced and equidimensional of dimension $h+1$.
+Each nonzero $M_P$ is finite free over $S_\infty$, so is maximal
+Cohen--Macaulay on $B$ by the parameter sequence in $S_\infty$.
+In particular its support is a union of components. The image algebra
+acting on $\bigoplus_P M_P$ is finite over $S_\infty$. For every
+supported $D$, its component quotient is therefore finite over
+$S_\infty$ and receives it injectively by equality of dimensions.
+Lying over supplies a characteristic-zero closed point $y$ of $D$
+above $\mathfrak a$ after inverting $p$. Enlarge the coefficient field
+to contain its residue field. No claim about meeting this fibre is
+needed on an unsupported component.
+
+By the augmentation comparison in Proposition~\ref{prop:patch}, this
+is a classical eigensystem with the given algebraic weight and auxiliary
+data. In particular it comes from a cuspidal representation with generic
+smooth local factor $\pi_y$ at $v_0$. We recall the multiplicity argument.
+The residual representation on $G_F$ is absolutely irreducible, excluding
+a proper isobaric sum under base change. The Galois point determines the
+cuspidal base change by strong multiplicity one. The other finite factors
+contribute multiplicity one by the ordered choice and the fixed crystalline
+types, as in Lemma~\ref{lem:ordered}. The archimedean coefficient is
+fixed. Equivalently, \cite[Proposition~5.4]{Pyv} identifies the locally
+algebraic vectors at the augmentation point with the tensor of the
+smooth and algebraic local representations, with multiplicity one.
+In applying this assertion one can use the minimal type, since it occurs
+in every generic member of the block. Thus for every $P$, including
+ones absent at $y$,
+\[
+ \dim_{\kappa(y)} M_P\otimes_B\kappa(y)
+   =\dim\HH_{\Kc}(\ts_P,\pi_y).
+\]
+Indeed dualizing the fibre gives the test space in the augmented
+eigenspace, as in \cite[proof of Theorem~5.3]{CEGGPS}. Taking the
+locally algebraic part cancels the common algebraic factor by absolute
+irreducibility. Equivalently one restricts to a sufficiently small open
+subgroup on which the finitely many smooth vectors involved are fixed,
+then uses Zariski density in the algebraic group.
+
+By \cite[Lemma~1.1.3]{Allen}, the Frobenius semisimplification is
+generic. A nonzero map of Weil--Deligne representations to the Tate
+twist would remain nonzero on Frobenius semisimplifying, by functoriality
+of the Jordan decomposition. Thus the original parameter is generic
+as well, and the local point is regular by \cite[Theorem~1.2.7]{Allen}.
+The auxiliary generic fibre is regular,
+so $B$ is regular at $y$ by \cite[Corollary~A.2]{CEGGPS} applied on
+a principal open regular neighbourhood containing the local image of $y$
+inside the regular locus. Each $M_P$ localized
+there is zero or free by localization of maximal Cohen--Macaulay modules
+and Auslander--Buchsbaum. Its fibre dimension at $y$ thus computes
+its rank on $D$. Finally, local-global compatibility
+\cite[Theorem~1.1]{Car} and temperedness \cite[Theorem~1.2]{Car12}
+(with the case $n=1$ following directly from local class field theory)
+give the purity used in Lemma~\ref{lem:pure}.
+Indeed the tempered parameter has strings of common central absolute
+value, and the normalization twist rescales them all alike. This is the
+string description in \cite[Lemma~1.4(1)--(3)]{TY}, for which here
+one complex embedding suffices. The tuple is $Q(D)$, since the
+product component dominates its local factor. This proves the rank formula.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:mono}]
+Apply \eqref{eq:special} to each $M_P$ and use \eqref{eq:any} and
+Lemma~\ref{lem:ranks}. We obtain
+\[
+ j\bigl(\cyc_{\rh}(\red(L_\lambda\otimes\ts_P^\circ))\bigr)
+   =\sum_{D\ \mathrm{supported}} H_{P,Q(D)}[D_0].
+\]
+Multiplying these identities by $H^{-1}$ gives \eqref{eq:vis}.
+The reduced flat product $R_Q\bt_{\cO}A$ has as components exactly
+the $D$ with $Q(D)=Q$, each with generic length one. Apply
+\eqref{eq:special} to this ring and subtract \eqref{eq:vis} to get
+\eqref{eq:defect}. Now $j$ reflects effectivity. Every $[D_0]$ is
+nonzero and effective by flatness, locality and the dimension formula,
+so no missing component can give equality.
+\end{proof}
+
+\begin{corollary}\label{cor:exists}
+With the fixed auxiliary data of Section~\ref{sec:cycles}, $B_Q\ne0$
+if and only if there is a characteristic-zero localized automorphic
+eigensystem with the specified Hodge and inertial types and monodromy
+tuple $Q$ at $v_0$.
+\end{corollary}
+\begin{proof}
+A nonzero cycle gives a supported component in \eqref{eq:vis}. Its
+augmentation point in Lemma~\ref{lem:ranks} has the required tuple.
+Conversely such a form occurs in the minimal type, hence yields an
+augmentation point on a supported component. Lemma~\ref{lem:pure}
+identifies the tuple and \eqref{eq:vis} gives nonvanishing.
+\end{proof}
+
+\begin{corollary}[Division algebras]\label{cor:division}
+Let $\mathcal D/K$ be a central division algebra of degree $n$.
+Dotto's transfer $\mathrm{JL}_p$ followed by $\cyc_{\rh}$ is effective
+on every irreducible mod $p$ weight of $\cO_{\mathcal D}^{\times}$.
+For a discrete series inertial type $\tau$ and labelled weight $\lambda$,
+its value on the reduction of Dotto's $\sigma_{\mathcal D}(\tau,\lambda)$
+is bounded above by the special cycle of the generically discrete series
+locus, with reduced flat closure.
+\end{corollary}
+\begin{proof}
+Use the single-orbit type choices of \cite[Definition~3.4]{Dotto}.
+Their multiplicities follow from the Hom identification in the proof
+of \cite[Proposition~3.6]{Dotto} and the Kostka calculation in its
+\S4. By \cite[Theorem~5.3]{Dotto} the transfer of the indicated reduction
+is the reduction of the virtual type for the partition with one part,
+times the algebraic factor. Theorem~\ref{thm:mono} applies.
+Every irreducible mod $p$ weight factors through the multiplicative
+group of the residue field, since the principal units are pro-$p$.
+It is a character, and its Teichm\"uller lift is a compact type by
+\cite[Lemma~5.1 and Definition~5.2]{Dotto}. Take $\lambda=0$.
+Here we use Dotto's representation-theoretic transfer \cite[Theorem~5.3]{Dotto}.
+On the Galois side the locus throughout is our $R_Q$ for the one-part
+partition on the multiplicity space, using covariant inertia $\tau$ and
+the positive Hodge convention of Section~1.
+\end{proof}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
+
+\begin{thebibliography}{CEGGPS}
+\small
+\bibitem[All]{Allen}
+P.~B.~Allen, \href{https://arxiv.org/abs/1411.7661}{Deformations of
+polarized automorphic Galois representations and adjoint Selmer groups}.
+\bibitem[BG]{BG}
+R.~Bellovin and T.~Gee,
+\href{https://www.ma.imperial.ac.uk/~tsg/Index_files/deformationringsunitarygroup.pdf}{$G$-valued local deformation rings and global lifts}.
+Numbering follows the linked preprint.
+\bibitem[BLGGT]{BLGGT}
+T.~Barnet-Lamb, T.~Gee, D.~Geraghty and R.~Taylor,
+\href{https://arxiv.org/abs/1010.2561}{Potential automorphy and change of weight}.
+\bibitem[BLGHT]{BLGHT}
+T.~Barnet-Lamb, D.~Geraghty, M.~Harris and R.~Taylor,
+\href{https://virtualmath1.stanford.edu/~rltaylor/cy2fin.pdf}{A family of Calabi--Yau varieties and potential automorphy II}.
+\bibitem[BLL]{BLL}
+R.~Bartlett, B.~V.~Le Hung and B.~Levin, with an appendix by A.~Dotto,
+\href{https://arxiv.org/abs/2604.17466v2}{Resolutions of spaces of crystalline representations and modularity}.
+\bibitem[Car12]{Car12}
+A.~Caraiani,
+\href{https://arxiv.org/abs/1010.2188}{Local-global compatibility and the action of monodromy on nearby cycles}.
+\bibitem[Car]{Car}
+A.~Caraiani,
+\href{https://arxiv.org/abs/1202.4683}{Monodromy and local-global compatibility for $l=p$}.
+\bibitem[CEGGPS]{CEGGPS}
+A.~Caraiani, M.~Emerton, T.~Gee, D.~Geraghty, V.~Pa\v{s}k\=unas and S.~W.~Shin,
+\href{https://arxiv.org/abs/1310.0831v5}{Patching and the $p$-adic local Langlands correspondence}.
+\bibitem[DF]{DF}
+L.~Dieulefait and N.~Freitas,
+\href{https://hexagonmath.org/2612.04350v1}{Potentially crystalline representations are potentially diagonalizable},
+Hexagon 2612.04350v1 (19 December 2026).
+\bibitem[DG]{DG}
+L.~Dieulefait and T.~Gee,
+\href{https://www.ma.imperial.ac.uk/~tsg/Index_files/dieulefaitappendix.pdf}{Automorphy lifting for small $l$}, Appendix B to
+\emph{Automorphy of $\mathrm{Symm}^5(\GL(2))$ and base change}.
+\bibitem[Dot]{Dotto}
+A.~Dotto, \href{https://arxiv.org/abs/1808.06851v3}{Breuil--M\'ezard conjectures for central division algebras}.
+\bibitem[EG14]{EG14}
+M.~Emerton and T.~Gee,
+\href{https://www.math.uchicago.edu/~emerton/pdffiles/refinedbm.pdf}{A geometric perspective on the Breuil--M\'ezard conjecture}.
+\bibitem[EG23]{EG23}
+M.~Emerton and T.~Gee,
+\href{https://arxiv.org/abs/1908.07185v4}{Moduli stacks of \'etale $(\varphi,\Gamma)$-modules and the existence of crystalline lifts}.
+\bibitem[EGH]{EGH}
+M.~Emerton, T.~Gee and F.~Herzig,
+\href{https://arxiv.org/abs/1106.4522}{Weight cycling and Serre-type conjectures for unitary groups}.
+\bibitem[GHS]{GHS}
+T.~Gee, F.~Herzig and D.~Savitt,
+\href{https://www.ma.imperial.ac.uk/~tsg/Index_files/gswc.pdf}{General Serre weight conjectures}.
+\bibitem[GK]{GK}
+T.~Gee and M.~Kisin,
+\href{https://arxiv.org/abs/1208.3179}{The Breuil--M\'ezard conjecture for potentially Barsotti--Tate representations}.
+\bibitem[Kis]{Kis}
+M.~Kisin, \href{https://doi.org/10.1090/S0894-0347-07-00576-0}{Potentially semi-stable deformation rings},
+J.~Amer.\ Math.\ Soc.\ \textbf{21} (2008), 513--546.
+\bibitem[Lab]{Lab}
+J.-P.~Labesse,
+\href{https://webusers.imj-prg.fr/~michael.harris/CBCM.pdf}{Changement de base CM et s\'eries discr\`etes}.
+\bibitem[Pyv]{Pyv}
+A.~Pyvovarov,
+\href{https://arxiv.org/abs/1803.01610v3}{On the Breuil--Schneider conjecture: Generic case}.
+\bibitem[Sho]{Shotton}
+J.~Shotton,
+\href{https://arxiv.org/abs/1608.01784v2}{The Breuil--M\'ezard conjecture when $l\ne p$}.
+\bibitem[Tho]{Thorne}
+J.~A.~Thorne,
+\href{https://www.dpmms.cam.ac.uk/~jat58/p_equals_2.pdf}{A 2-adic automorphy lifting theorem for unitary groups over CM fields}, \S7.
+\bibitem[TY]{TY}
+R.~Taylor and T.~Yoshida,
+\href{https://arxiv.org/abs/math/0412357}{Compatibility of local and global Langlands correspondences}.
+\end{thebibliography}
+\end{document}
