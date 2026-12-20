@@ -1,0 +1,27 @@
+paper_ref	lean_declaration	status	inputs
+Section 1.1	BreuilMezard.ht_neg_twist_match	PROVED	None (Hodge–Tate normalization twist and multiplier sign)
+Theorem 1.1(a)	BreuilMezard.theorem_1_1_stack	PROVED GIVEN	Cited: GHS Lemma 3.3.5 unitriangular lifts, EG23 §§4.8/8.1/8.3 pullback and smooth finite-type point test. Paper bridge inputs: patching_identity and effective patched weight cycles
+Theorem 1.1(b)	BreuilMezard.theorem_1_1_framed	PROVED GIVEN	Theorem 1.1(a) stack cycles and EG23 framed pullback linearity (with Theorem 1.1(a) inputs)
+Theorem 1.1(c)	BreuilMezard.theorem_1_1_numerical	PROVED GIVEN	Theorem 1.1(b) and Hilbert–Samuel associativity
+Lemma 2.1	BreuilMezard.lemma_2_1_globalization	PROVED GIVEN	Cited: EG23 Thm 6.4.4, EG14 Appendix A, DG Thm 1, BLGGT Thm 2.1.1(2), Caraiani Thm 1.1. Paper bridge inputs: initial number-field globalization and quadratic base-change step (Lean proves propagation through two base changes and archimedean sign -1)
+Lemma 2.2	BreuilMezard.lemma_2_2_prescribe	PROVED GIVEN	Cited: Bellovin–Gee Thm 5.2.1, Dieulefait–Freitas Thm 1.1, Kisin Cor 2.7.7 and Thms 3.3.4/3.3.8, BLGGT Thm 2.1.1(2)
+Section 2 (eigenvalue avoidance)	BreuilMezard.lemma_2_3_avoiding_eigenvalues	PROVED	None (finite-field pigeonhole bound for |k_0| > 3n)
+Section 2 (Iwahori separation)	BreuilMezard.lemma_2_3_iwahori_separation	PROVED	None (injectivity of n! ordered Iwahori Hecke tuples and coset exponent identity)
+Lemma 2.3	BreuilMezard.lemma_2_3_ordered_localization	PROVED GIVEN	Cited: Chebotarev, Labesse Thms 5.4/5.9, CEGGPS Lemma 2.5 and Thm 3.7. Paper bridge input: descent_and_localize implication (combined with proved avoidance and Iwahori separation)
+Section 3.1	BreuilMezard.cycleEmbed_injective_and_reflects_effective	PROVED	None (cycle product embedding injectivity and sign reflection)
+Proposition 3.1	BreuilMezard.proposition_3_1_patch	PROVED GIVEN	Cited: CEGGPS Lemmas 4.17–4.18, EG14 Prop 2.2.13 and Lemma 2.2.14. Paper bridge input: full_support on generic components
+Section 3.3 (any mod p V)	BreuilMezard.section_3_3_any_mod_p	PROVED GIVEN	Theorem 1.1(a)–(b) and exactness of patching on Jordan–Hölder constituents
+Section 3.3	BreuilMezard.unitriangular_integral_inverse	PROVED	None (determinant one and integral inverse of unitriangular integer matrices)
+Section 4 (tensor unimodularity)	BreuilMezard.corollary_4_1_tensor_invertible	PROVED	None (integral invertibility of finite Kronecker products of unitriangular matrices)
+Corollary 4.1	BreuilMezard.corollary_4_1_weights	PROVED GIVEN	Cited: GHS Lemma 3.3.5, EG14 §5.5 and Lemma 5.5.1(4), EG23 §8.3, Theorem 1.1(c). Paper bridge inputs: global_patching_mult with Iwahori factor n! and Nakayama nonvanishing
+Theorem 5.1(a)	BreuilMezard.theorem_5_1_bound	PROVED GIVEN	Cited: Shotton Thm 6.20 / Cor 6.22 unitriangular Kostka matrix. Paper bridge inputs: patched_type_eq, ring_Q_eq, and nonzero effective horizontal component cycles
+Theorem 5.1(b)	BreuilMezard.theorem_5_1_vis	PROVED GIVEN	Cited: Shotton Kostka unitriangularity. Paper bridge input: patched_type_eq
+Theorem 5.1(c)	BreuilMezard.theorem_5_1_defect_and_equality	PROVED GIVEN	Theorem 5.1(b) and paper bridge inputs ring_Q_eq and nonzero effective horizontal component cycles
+Section 5 (compact-type independence)	BreuilMezard.section_5_compact_type_independence	PROVED GIVEN	Theorem 5.1(b), cycle embedding injectivity, and paper bridge inputs hdet₁/hdet₂ (common augmentation-point support detection; proves B_Q equality without identifying compact types)
+Section 5 (rank-gcd bound)	BreuilMezard.lemma_5_2_rank_le_gcd	PROVED	None (generalized eigenspace shift rank(N^i) <= g_i(U) in arbitrary characteristic)
+Section 5 (pure strings)	BreuilMezard.lemma_5_2_pure_strings_eq	PROVED	None (nested-interval purity equality rank(N^i) = g_i for pure q-strings)
+Lemma 5.2	BreuilMezard.lemma_5_2_pure_generic_monodromy	PROVED GIVEN	Cited: Kisin filtered-module semicontinuity. Paper bridge inputs: inertia-projector rank splitting and pure-string realization at x (combined with proved pure-string equality and partition uniqueness)
+Lemma 5.3	BreuilMezard.lemma_5_3_ranks	PROVED GIVEN	Cited: Pyvovarov Prop 5.4, Allen Thm 1.2.7, Caraiani Thm 1.1/1.2. Paper bridge input: augmentation_point with PurePointData (Lean certifies the generic rank formula via Lemma 5.2; module finiteness of M_P on B lies outside the Lean statement)
+Corollary 5.4	BreuilMezard.corollary_5_4_exists	PROVED GIVEN	Theorem 5.1(b) and paper bridge input hmin (minimal-type support characterization)
+Corollary 5.5(a)	BreuilMezard.corollary_5_5_division_effective	PROVED GIVEN	Theorem 5.1(a) and cited Dotto Thm 5.3, Lemma 5.1, Def 5.2
+Corollary 5.5(b)	BreuilMezard.corollary_5_5_division_bound	PROVED GIVEN	Theorem 5.1(a) and cited Dotto Thm 5.3

@@ -1,25 +1,30 @@
 # Geometric Breuil–Mézard Conjecture Proved in Every Dimension for Potentially Crystalline Lifts at Coprime Odd Primes
 
-**Author:** Dave Goel (ORCID: [0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))
+**Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
+**Version:** `v2` (First version: December 20, 2026 UTC; This version: December 20, 2026 UTC; polished version of paper forthcoming)  
+**Preprint:** [Zenodo (`v2`): 10.5281/zenodo.25436735](https://doi.org/10.5281/zenodo.25436735) · [Zenodo (`v1`): 10.5281/zenodo.25434124](https://doi.org/10.5281/zenodo.25434124) · [Zenodo (latest version): 10.5281/zenodo.25434123](https://doi.org/10.5281/zenodo.25434123)  
+**Lean 4 formalization (`v2`):** https://github.com/david44hello/paper_geometric-breuil-mezard-potentially-crystalline/tree/v2/lean
 
-**Preprint (v1):**
-- Zenodo v1 DOI: https://doi.org/10.5281/zenodo.25434124
-- Latest version (Zenodo): https://doi.org/10.5281/zenodo.25434123
-- GitHub release tag: `v1`
+[Read the v2 paper](paper/geometric_breuil_mezard_potentially_crystalline_v2.pdf) · [v2 LaTeX source](paper/geometric_breuil_mezard_potentially_crystalline_v2.tex)
 
 ## Summary
 
-For every n ≥ 1, odd prime p not dividing n (i.e., p ∤ 2n), and finite extension K/ℚₚ, we prove the potentially crystalline geometric Breuil–Mézard conjecture for GLₙ. Unique effective integral cycles on the reduced Emerton–Gee stack give the special-fibre cycle of every regular labelled Hodge type and every inertial type, including wild types, with no tameness, small-weight, or genericity assumptions. Their framed pullbacks yield the framed cycle and Hilbert–Samuel multiplicity formulas for all residual representations, including reducible ones.
+For every n ≥ 1, odd prime p not dividing n (that is, p ∤ 2n), and finite extension K/ℚₚ, we prove the potentially crystalline geometric Breuil–Mézard conjecture for GLₙ. Unique effective integral cycles on the reduced Emerton–Gee stack give the special-fibre cycle of every regular labelled Hodge type and every inertial type, including wild types, with no tameness, small-weight, or genericity assumptions. This yields the framed cycle and Hilbert–Samuel formulas for all residual representations, including reducible ones.
 
-The key external input is the potential diagonalizability theorem of Dieulefait and Freitas (Theorem 1.1, Hexagon 2612.04350v1, December 19, 2026). We deduce a fixed-level Serre weight criterion for definite unitary groups (at a level hyperspecial away from p except for an Iwahori subgroup at one auxiliary place) under standard globalization hypotheses, and for potentially semistable lifts with nonzero monodromy we prove two-sided bounds for each generic monodromy partition, identify the shortfall after multiplying by an auxiliary cycle, and deduce nonnegativity for the transferred weights of a central division algebra.
+The key external input is the potential diagonalizability theorem of Dieulefait and Freitas (Theorem 1.1 of their December 19, 2026 preprint, Hexagon 2612.04350v1). We deduce a fixed-level Serre weight criterion (at a level hyperspecial away from p except for an Iwahori subgroup at one auxiliary place) for definite unitary groups over a totally real field of degree divisible by four, with CM extension unramified at finite places and split above p, assuming adequacy, cyclotomic avoidance, and a polarized cuspidal automorphic lift unramified outside p and potentially crystalline above p. For potentially semistable lifts we prove that the predicted virtual cycle for each generic monodromy partition is effective and bounded above by the actual cycle, identify the difference after taking a product with an auxiliary cycle, and deduce nonnegativity for the transferred weights of a central division algebra. To the extent permitted by Mathlib, these results are verified in Lean.
 
-*Scope note:* Full equality is proved for regular potentially crystalline lifts in every rank n ≥ 1 at odd primes p ∤ n. Full equality for general potentially semistable types (with nonzero monodromy) or at primes dividing 2n remains open.
+*Scope note:* Full equality is proved for regular potentially crystalline lifts in every rank n ≥ 1 at odd primes p ∤ n. General semistable equality (with nonzero monodromy) and primes dividing 2n remain open.
 
-## Files
+## Lean 4 Formalization
 
-- `paper/geometric_breuil_mezard_potentially_crystalline_v1.pdf` — Version v1 preprint (14 pages)
-- `paper/geometric_breuil_mezard_potentially_crystalline_v1.tex` — LaTeX source for version v1
+To the extent permitted by Mathlib, these results are verified in Lean 4 in [`lean/`](lean/) with zero custom axioms, checked with `lake comparator` using `nanoda 0.4.32`:
+
+- Eight unconditional Mathlib theorems verify the Hodge–Tate normalization twist and archimedean sign `μ(c_v) = -1`, finite-field eigenvalue avoidance for `|k_0| > 3n`, Iwahori Hecke tuple separation, auxiliary cycle-product embedding and sign reflection, unitriangular and finite Kronecker-product matrix inversion, the generalized eigenspace rank bound `rank(N^i) ≤ g_i(U)`, and the pure Weil–Deligne nested-interval string equality `rank(N^i) = g_i`.
+- Eighteen conditional deductions cover aspects of all eleven numbered results, eq. (7), and compact-type independence from explicit hypotheses for cited external theorems and unformalized arithmetic-geometric, globalization, and patching bridge steps. Full arithmetic realization (including number-field construction, generic support, patching, augmentation and detection hypotheses, and module finiteness in Lemma 5.3) remains outside Lean; Lemma 2.1 propagates properties through two supplied quadratic base changes, and Lemma 5.3 formalizes ranks only. See [`lean/README.md`](lean/README.md), [`lean/WHAT_TO_READ.md`](lean/WHAT_TO_READ.md), and [`lean/AUDIT_NOTES.md`](lean/AUDIT_NOTES.md) for the exact breakdown.
+
+The initial `v1` release remains preserved at tag [`v1`](https://github.com/david44hello/paper_geometric-breuil-mezard-potentially-crystalline/tree/v1).
 
 ## Rights
 
-All rights reserved.
+- **Manuscript and LaTeX source (`paper/`):** Copyright © 2026 Dave Goel. All rights reserved.
+- **Lean 4 formalization, scripts, and verification documentation (`lean/`):** Licensed under the Apache License, Version 2.0; see [`LICENSE`](LICENSE), [`LICENSE-APACHE`](LICENSE-APACHE), and [`NOTICE`](NOTICE).

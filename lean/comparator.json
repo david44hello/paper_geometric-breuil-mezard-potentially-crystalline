@@ -1,0 +1,39 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "BreuilMezard.ht_neg_twist_match",
+    "BreuilMezard.theorem_1_1_stack",
+    "BreuilMezard.theorem_1_1_framed",
+    "BreuilMezard.theorem_1_1_numerical",
+    "BreuilMezard.lemma_2_1_globalization",
+    "BreuilMezard.lemma_2_2_prescribe",
+    "BreuilMezard.lemma_2_3_avoiding_eigenvalues",
+    "BreuilMezard.lemma_2_3_iwahori_separation",
+    "BreuilMezard.lemma_2_3_ordered_localization",
+    "BreuilMezard.cycleEmbed_injective_and_reflects_effective",
+    "BreuilMezard.proposition_3_1_patch",
+    "BreuilMezard.section_3_3_any_mod_p",
+    "BreuilMezard.unitriangular_integral_inverse",
+    "BreuilMezard.corollary_4_1_tensor_invertible",
+    "BreuilMezard.corollary_4_1_weights",
+    "BreuilMezard.theorem_5_1_bound",
+    "BreuilMezard.theorem_5_1_vis",
+    "BreuilMezard.theorem_5_1_defect_and_equality",
+    "BreuilMezard.section_5_compact_type_independence",
+    "BreuilMezard.lemma_5_2_rank_le_gcd",
+    "BreuilMezard.lemma_5_2_pure_strings_eq",
+    "BreuilMezard.lemma_5_2_pure_generic_monodromy",
+    "BreuilMezard.lemma_5_3_ranks",
+    "BreuilMezard.corollary_5_4_exists",
+    "BreuilMezard.corollary_5_5_division_effective",
+    "BreuilMezard.corollary_5_5_division_bound"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

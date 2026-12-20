@@ -79,10 +79,11 @@ cycle for each generic monodromy partition is effective and bounded
 above by the actual cycle, identify the difference after taking a
 product with an auxiliary cycle, and deduce nonnegativity for the
 transferred weights of a central division algebra; general semistable
-equality remains open.\footnotemark[2]\textsuperscript{,}\footnotemark[3]
+equality remains open. To the extent permitted by Mathlib, these results
+are verified in Lean.\footnotemark[2]\textsuperscript{,}\footnotemark[3]
 \end{abstract}
-\footnotetext[1]{Public chronology (all times UTC): 2026-12-20, 01:02 UTC --- v1 (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25434124}{doi:10.5281/zenodo.25434124} (latest version at \href{https://doi.org/10.5281/zenodo.25434123}{doi:10.5281/zenodo.25434123});\\ GitHub (tag \texttt{v1}): \url{https://github.com/david44hello/paper_geometric-breuil-mezard-potentially-crystalline/tree/v1}}
-\footnotetext[2]{Lean formalization forthcoming.}
+\footnotetext[1]{Public chronology (all times UTC): 2026-12-20, 01:02 UTC --- v1 (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25434124}{doi:10.5281/zenodo.25434124} (latest version at \href{https://doi.org/10.5281/zenodo.25434123}{doi:10.5281/zenodo.25434123});\\ GitHub (tag \texttt{v1}): \url{https://github.com/david44hello/paper_geometric-breuil-mezard-potentially-crystalline/tree/v1}\\ 2026-12-20, 03:30 UTC --- v2 (Lean~4; Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25436735}{doi:10.5281/zenodo.25436735};\\ GitHub (\texttt{v2}): \url{https://github.com/david44hello/paper_geometric-breuil-mezard-potentially-crystalline/tree/v2/lean}}
+\footnotetext[2]{To the extent permitted by Mathlib, these results are verified in Lean~4 (zero custom axioms; checked with \texttt{lake comparator} using \texttt{nanoda 0.4.32}). Lean source:\\ \url{https://github.com/david44hello/paper_geometric-breuil-mezard-potentially-crystalline/tree/v2/lean}\\ Details: eight unconditional theorems verify the Hodge--Tate normalization twist and archimedean sign, finite-field eigenvalue avoidance, Iwahori Hecke tuple separation, cycle-product embedding, unitriangular and Kronecker-product matrix inversion, the generalized eigenspace rank bound, and pure Weil--Deligne string equality; eighteen conditional deductions cover aspects of all eleven numbered results, eq.~(7), and compact-type independence from explicit hypotheses for cited external theorems and unformalized arithmetic-geometric, globalization, and patching bridge steps. Full arithmetic realization (including number-field construction, generic support, patching, augmentation and detection hypotheses, and module finiteness in Lemma~5.3) remains outside Lean; Lemma~2.1 propagates properties through two supplied quadratic base changes, and Lemma~5.3 formalizes ranks only.}
 \footnotetext[3]{Polished version of paper forthcoming.}
 
 \section{Introduction}
