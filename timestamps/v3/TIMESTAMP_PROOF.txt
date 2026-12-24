@@ -11,7 +11,7 @@ Timestamp Status at a Glance
 - Proof Package Generated: 2026-12-24 14:12:20 UTC
 - Manifest (SHA256SUMS.txt) SHA-256: de4157e868cf1ceca9c89689f89baa93e361aa4b764543340e5d47e83887b325
 - RFC 3161 Trusted Timestamp (Instant UTC): VERIFIED — 2026-12-24 14:12:13 UTC (signed by DigiCert, serial 0xE9DC413CD76B1747A39196D73A09041B; verified locally with OpenSSL against system CA root bundle)
-- OpenTimestamps (Bitcoin Blockchain): Pending Bitcoin confirmation — submitted 2026-12-24 14:12 UTC (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- OpenTimestamps (Bitcoin Blockchain): Confirmed in Bitcoin block #981442 at 2026-12-24 14:24:01 UTC (block hash 000000000000000000003d0a9809c2b9facc38948e1058b7b79c70b2cb7327ae; cryptographically verified merkle root)
 
 Certified Files & Exact SHA-256 Fingerprints
 --------------------------------------------
@@ -24,8 +24,8 @@ Cryptographic Proof Files in This Folder
 ----------------------------------------
 - RFC 3161 (.tsr): SHA256SUMS.txt.tsr certifies SHA256SUMS.txt (SHA-256 de4157e868cf1ceca9c89689f89baa93e361aa4b764543340e5d47e83887b325) at 2026-12-24 14:12:13 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
 - RFC 3161 (.tsr): geometric_breuil_mezard_potentially_crystalline_v3.pdf.tsr certifies geometric_breuil_mezard_potentially_crystalline_v3.pdf (SHA-256 fe819050ec0eeaee1389af53777ead8355873b2f9929d3ff96f35bbc56ae4024) at 2026-12-24 14:12:13 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
-- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 de4157e868cf1ceca9c89689f89baa93e361aa4b764543340e5d47e83887b325) — Pending Bitcoin confirmation — submitted 2026-12-24 14:12 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
-- OpenTimestamps (.ots): geometric_breuil_mezard_potentially_crystalline_v3.pdf.ots certifies geometric_breuil_mezard_potentially_crystalline_v3.pdf (SHA-256 fe819050ec0eeaee1389af53777ead8355873b2f9929d3ff96f35bbc56ae4024) — Pending Bitcoin confirmation — submitted 2026-12-24 14:12 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
+- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 de4157e868cf1ceca9c89689f89baa93e361aa4b764543340e5d47e83887b325) — Confirmed in Bitcoin block #981442 at 2026-12-24 14:24:01 UTC (block 000000000000000000003d0a9809c2b9facc38948e1058b7b79c70b2cb7327ae).
+- OpenTimestamps (.ots): geometric_breuil_mezard_potentially_crystalline_v3.pdf.ots certifies geometric_breuil_mezard_potentially_crystalline_v3.pdf (SHA-256 fe819050ec0eeaee1389af53777ead8355873b2f9929d3ff96f35bbc56ae4024) — Confirmed in Bitcoin block #981442 at 2026-12-24 14:24:01 UTC (block 000000000000000000003d0a9809c2b9facc38948e1058b7b79c70b2cb7327ae).
 
 Public Links & Third-Party Web Archives
 ---------------------------------------
