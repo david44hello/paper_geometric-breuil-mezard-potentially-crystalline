@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0. See LICENSE.
 module
-public import BreuilMezard.Defs.Weights
-public import BreuilMezard.Defs.Cycles
+public import BreuilMezard.Defs
 public import Mathlib.LinearAlgebra.Matrix.Block
 public import Mathlib.LinearAlgebra.Matrix.Adjugate
 public import Mathlib.Algebra.BigOperators.Ring.Finset
@@ -13,8 +12,8 @@ public import Mathlib.Tactic.Linarith
 
 Self-contained Mathlib proofs for:
 - Section 1.1: Hodge–Tate normalization comparison (`ξ = -w_0 λ`) and oddness `μ(c_v) = -1`.
-- Section 3.1: cycle product evaluation, auxiliary embedding `j(C) = C × A₀` injectivity,
-  effectivity reflection, and `CycleLE` reflection.
+- Section 3.1: `cycleOfLengths`, cycle product evaluation, auxiliary embedding `j(C) = C × A₀`
+  injectivity, effectivity reflection, and `CycleLE` reflection.
 - Section 3.3: upper unitriangular integer matrices have `det = 1` and integral inverse `M.adjugate`.
 - Section 4: finite Kronecker/tensor products of unitriangular integer matrices are invertible over `ℤ`.
 -/
@@ -55,7 +54,35 @@ theorem ht_neg_twist_match_proof (n : ℕ) (lam : Fin n → ℤ) :
       have hlt : (i.1 : ℤ) < (j.1 : ℤ) := by exact_mod_cast hij
       linarith
 
-/-! ### Section 3.1: Cycle product and auxiliary embedding `j` -/
+/-! ### Section 3.1: Length-defined cycles, cycle product, and auxiliary embedding `j` -/
+
+lemma cycleOfLengths_apply {Comp : Type*} [Fintype Comp] [DecidableEq Comp]
+    (len : Comp → ℕ) (c : Comp) :
+    cycleOfLengths len c = (len c : ℤ) := by
+  unfold cycleOfLengths
+  rw [Finsupp.finsetSum_apply]
+  rw [Finset.sum_eq_single c]
+  · simp
+  · intro b _ hne
+    simp [hne]
+  · intro h
+    exact absurd (Finset.mem_univ c) h
+
+lemma cycleOfLengths_effective {Comp : Type*} [Fintype Comp] [DecidableEq Comp]
+    (len : Comp → ℕ) :
+    Effective (cycleOfLengths len) := by
+  intro c
+  rw [cycleOfLengths_apply]
+  exact Int.natCast_nonneg (len c)
+
+lemma cycleOfLengths_ne_zero {Comp : Type*} [Fintype Comp] [DecidableEq Comp]
+    (len : Comp → ℕ) (hpos : ∃ c : Comp, 0 < len c) :
+    cycleOfLengths len ≠ 0 := by
+  obtain ⟨c, hc⟩ := hpos
+  intro hzero
+  have h1 : cycleOfLengths len c = 0 := by rw [hzero]; rfl
+  rw [cycleOfLengths_apply] at h1
+  omega
 
 lemma cycleProd_apply {C₁ C₂ : Type*} [DecidableEq C₁] [DecidableEq C₂]
     (Z₁ : Cycle C₁) (Z₂ : Cycle C₂) (c₁ : C₁) (c₂ : C₂) :

@@ -1,7 +1,6 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0. See LICENSE.
 module
-public import BreuilMezard.Defs.Weights
-public import BreuilMezard.Defs.WeilDeligne
+public import BreuilMezard.Defs
 public import BreuilMezard.Proofs.WeilDeligne
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
@@ -10,12 +9,11 @@ public import Mathlib.Data.ZMod.Basic
 /-!
 # Complex absolute-value purity specialization and rank-one normalization example
 
-Supporting theorems directly connecting the abstract algebraic results to two
-explicit instantiations in the paper:
-- Lemma 5.2: specialization of `lemma_5_2_pure_strings_eq` to `K = ℂ` with the
-  logarithmic absolute value `v(x) = log ‖x‖` under a fixed isomorphism `ℚ̄_p ≃ ℂ`.
-- Section 1.1: the rank-one comparison example over `ℚ_p` (weight 1 with trivial
-  inertia vs. weight 0 with cyclotomic inertia).
+Supporting theorems connecting the abstract algebraic results to explicit
+instantiations in the paper:
+- Lemma 5.2: specialization of `lemma_5_2_pure_strings_eq` to `K = ℂ` with
+  `v(x) = log ‖x‖` under a fixed isomorphism `ℚ̄_p ≃ ℂ`.
+- Section 1.1: the rank-one comparison example over `ℚ_p`.
 -/
 
 @[expose] public section

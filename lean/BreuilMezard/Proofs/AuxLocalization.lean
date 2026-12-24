@@ -1,20 +1,23 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0. See LICENSE.
 module
-public import BreuilMezard.Defs.AuxLocalization
-public import BreuilMezard.Defs.Patching
+public import BreuilMezard.Defs
+public import BreuilMezard.Proofs.LinearAlg
 import Mathlib.Data.Finset.Card
 import Mathlib.Tactic.Ring
 
 /-!
-# Proofs for Section 2 (Lemma 2.3): eigenvalue avoidance and Iwahori separation
+# Proofs for Section 2 (Lemma 2.3): eigenvalue avoidance, Iwahori separation, and ordered localization
 
-Unconditional Mathlib proofs of:
+Proves:
 - `lemma_2_3_avoiding_eigenvalues_proof`: finite-field pigeonhole selection of `n`
-  nonzero elements with no ratio `q^{±1}` when `|k₀| > 3n`,
+  nonzero elements with no ratio `q^{±1}` when `|k₀| > 3n`.
 - `lemma_2_3_iwahori_separation_proof`: injectivity of the `n!` ordered Iwahori
-  Hecke eigenvalue tuples via successive ratios, and the double-coset exponent identity,
+  Hecke eigenvalue tuples via successive ratios, and the double-coset exponent identity.
+- `labesse_spherical_descent_survival`: nonzero twisted trace at inert/split/infinity
+  places forces some unitary automorphic summand to survive spherical descent.
 - `lemma_2_3_ordered_localization_proof`: Lemma 2.3 combining avoidance, separation,
-  and the explicit descent/Chebotarev input.
+  spherical descent survival, and `lemma_2_3_localized_dim_one_proof` (1-dim localized
+  Iwahori eigenspace at `w₀`).
 -/
 
 @[expose] public section
@@ -167,19 +170,68 @@ theorem lemma_2_3_iwahori_separation_proof
     simp only [iwahoriCosetExpTwice]
     ring
 
+/-- Section 2 (Lemma 2.3 upper-right block coset cardinality). Over any finite
+residue field `k₀`, the space of `j × (n - j)` upper-right block matrices over `k₀`
+indexing `I t_j I / I` has exact cardinality `|k₀|^{j(n - j)}`. -/
+theorem lemma_2_3_iwahori_coset_card_proof
+    {k₀ : Type*} [Fintype k₀] (n j : ℕ) :
+    Fintype.card (Matrix (Fin j) (Fin (n - j)) k₀) = (Fintype.card k₀) ^ (j * (n - j)) := by
+  change Fintype.card (Fin j → Fin (n - j) → k₀) = _
+  rw [Fintype.card_fun, Fintype.card_fun, Fintype.card_fin, Fintype.card_fin, ← pow_mul, mul_comm]
+
+/-- Spherical descent survival from Labesse's trace identity: nonzero twisted traces
+at all inert, split, and archimedean places force some unitary automorphic summand
+to survive the hyperspecial projections with nonzero trace. -/
+lemma labesse_spherical_descent_survival {k₀ F : Type*} [Field k₀] [Field F] {n : ℕ}
+    {δ : Fin n → k₀ˣ} (dt : DescentAndIwahoriData k₀ F n δ) :
+    ∃ s : dt.Summand, dt.mult s * dt.localTrace s ≠ 0 := by
+  have hrhs : dt.splitAndInfTrace * ∏ v : dt.InertPlace, dt.inertSphericalTrace v ≠ 0 := by
+    refine mul_ne_zero dt.splitAndInf_ne_zero ?_
+    exact Finset.prod_ne_zero_iff.mpr fun v _ => dt.inert_trace_ne_zero v
+  have hsum : ∑ s : dt.Summand, dt.mult s * dt.localTrace s ≠ 0 := by
+    rw [dt.trace_identity]; exact hrhs
+  by_contra hall
+  push Not at hall
+  exact hsum (Finset.sum_eq_zero fun s _ => hall s)
+
 /-- Lemma 2.3. Single ordered auxiliary localization at `v_1 ∤ p` realizing every
-prescribed component tuple with characteristic-zero dimension one. -/
+prescribed component tuple via spherical descent with characteristic-zero dimension 1. -/
 theorem lemma_2_3_ordered_localization_proof
-    {p n : ℕ} {k₀ : Type*} [Field k₀] [Fintype k₀] {Tuple : Type*}
-    (inp : OrderedLocalizationInput p n k₀ Tuple) :
-    ∃ (δ : Fin n → k₀ˣ) (w₀ : Equiv.Perm (Fin n)),
-      AvoidingEigenvalues n inp.q δ ∧
-      Function.Injective (heckeTuple inp.scale δ) ∧
-      ∀ t : Tuple, inp.goodLocalization δ w₀ t := by
+    {p n : ℕ} {k₀ F : Type*} [Field k₀] [Fintype k₀] [Field F] {Tuple : Type*}
+    (inp : OrderedLocalizationCitedInputs p n k₀ F Tuple) :
+    ∃ (δ : Fin n → k₀ˣ) (hδ : AvoidingEigenvalues n inp.q δ) (w₀ : Equiv.Perm (Fin n)),
+      Function.Injective (heckeTuple inp.scale_k0 δ) ∧
+      ∀ t : Tuple,
+        let dt := inp.descentData δ hδ t
+        (∃ s : dt.Summand, dt.mult s * dt.localTrace s ≠ 0) ∧
+        Module.finrank F
+          (simEigenspace dt.T
+            (fun j => (heckeTuple dt.scale
+              (fun i => Units.map dt.emb.toMonoidHom (dt.alphaOE i)) w₀ j : F))) = 1 := by
   obtain ⟨δ, hδ⟩ := lemma_2_3_avoiding_eigenvalues_proof n inp.q inp.q_ne_one inp.card_k0_gt
-  have hsep : Function.Injective (heckeTuple inp.scale δ) :=
-    (lemma_2_3_iwahori_separation_proof inp.scale δ hδ.1).1
-  obtain ⟨w₀, hw₀⟩ := inp.descent_and_localize δ hδ hsep
-  exact ⟨δ, w₀, hδ, hsep, hw₀⟩
+  have hsep_k0 : Function.Injective (heckeTuple inp.scale_k0 δ) :=
+    (lemma_2_3_iwahori_separation_proof inp.scale_k0 δ hδ.1).1
+  refine ⟨δ, hδ, 1, hsep_k0, fun t => ?_⟩
+  let dt := inp.descentData δ hδ t
+  refine ⟨labesse_spherical_descent_survival dt, ?_⟩
+  -- Prove injectivity of lifted eigenvalues `alpha_F i = emb(alphaOE i)` from `AvoidingEigenvalues` via `red`
+  have halpha_inj : Function.Injective (fun i => Units.map dt.emb.toMonoidHom (dt.alphaOE i)) := by
+    intro i₁ i₂ heq
+    have hemb : dt.emb (dt.alphaOE i₁ : dt.OE) = dt.emb (dt.alphaOE i₂ : dt.OE) :=
+      congrArg (fun u : Fˣ => (u : F)) heq
+    have hoe : (dt.alphaOE i₁ : dt.OE) = (dt.alphaOE i₂ : dt.OE) := dt.emb_inj hemb
+    have hred : (δ i₁ : k₀) = (δ i₂ : k₀) := by
+      rw [← dt.alpha_red i₁, ← dt.alpha_red i₂, hoe]
+    exact hδ.1 (Units.ext hred)
+  have hlam_inj : Function.Injective
+      (fun (w : Equiv.Perm (Fin n)) (j : Fin n) =>
+        (heckeTuple dt.scale (fun i => Units.map dt.emb.toMonoidHom (dt.alphaOE i)) w j : F)) := by
+    intro w₁ w₂ h
+    have hsep := (lemma_2_3_iwahori_separation_proof dt.scale _ halpha_inj).1
+    apply hsep
+    funext j
+    exact Units.ext (congr_fun h j)
+  exact (lemma_2_3_localized_dim_one_proof dt.dim_eq_factorial dt.T _ hlam_inj
+    dt.eigenfunc dt.eigenfunc_spec 1).2
 
 end BreuilMezard

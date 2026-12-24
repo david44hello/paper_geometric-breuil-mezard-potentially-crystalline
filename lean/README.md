@@ -1,8 +1,54 @@
 # Geometric Breuil–Mézard in Lean 4
 
-The paper's link is on the [front page of this repository](https://github.com/david44hello/paper_geometric-breuil-mezard-potentially-crystalline).
+Blog & proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_geometric-breuil-mezard-potentially-crystalline/
 
-This library formalizes eight direct (unconditional) Mathlib theorems alongside eighteen conditional deductions associated with all 11 numbered results of the paper on the potentially crystalline geometric Breuil–Mézard conjecture for `GL_n` (`p ∤ 2n`), together with the public-version compact-type independence assertion and eq. (7). The eight direct targets establish the Hodge–Tate normalization twist and archimedean sign `μ(c_v) = -1`, finite-field eigenvalue avoidance for `|k_0| > 3n`, Iwahori Hecke eigenvalue separation, auxiliary cycle embedding injectivity and sign reflection, unitriangular and finite Kronecker-product matrix unimodularity, the generalized eigenspace rank bound `rank(N^i) ≤ g_i(U)`, and the pure Weil–Deligne nested-interval string equality `rank(N^i) = g_i`. All proofs use Lean's three standard axioms only. Both cited external arithmetic-geometric theorems absent from Mathlib and unformalized arithmetic-geometric or patching bridge steps of the paper enter as explicit hypotheses (and module finiteness in Lemma 5.3 lies outside the formal rank statement); see [WHAT_TO_READ.md](WHAT_TO_READ.md) for the exact breakdown.
+<!-- LIVE-LINKS-START -->
+<!-- LIVE-LINKS-END -->
+
+Theorem numbers as in version 2 of the paper.
+
+Lean 4 source: https://github.com/david44hello/paper_geometric-breuil-mezard-potentially-crystalline/tree/main/lean
+
+This Lean 4 library (Lean `v4.35.0`, Mathlib `v4.35.0`, no added axioms; checked with `lake comparator` using `nanoda 0.4.32`) contains 15 unconditional Mathlib theorems and 18 conditional deductions corresponding to Theorem 1.1, Lemmas 2.1–2.3, Proposition 3.1, Corollary 4.1, Theorem 5.1, Lemmas 5.2–5.3, Corollaries 5.4–5.5, Section 1.1 Hodge–Tate normalization arithmetic, Section 3.1 cycle embedding, Section 3.3 eq. (7), and Section 5 compact-type independence. Full arithmetic realization (`p`-adic Hodge theory, Emerton–Gee stacks, Kisin framed lifting rings, Taylor–Wiles patching, and automorphic base change / definite unitary descent) and the cited external literature results (Emerton–Gee, Gee–Herzig–Savitt, CEGGPS, Dieulefait–Gee, Bellovin–Gee, Dieulefait–Freitas, BLGGT/BLGHT, Caraiani, Kisin, Labesse, Emerton–Gee–Herzig, Thorne, Shotton, Pyvovarov, Allen, Taylor–Yoshida, and Dotto) are not formalized in Lean, and not custom Lean axioms; they are passed as theorem inputs via explicitly typed hypotheses in `BreuilMezard/Defs.lean`, and general potentially semistable equality remains open in the paper itself.
+
+## Unconditional theorems proved directly in Mathlib (15 comparison targets)
+
+1. `BreuilMezard.ht_neg_twist_match` (§1.1): Hodge–Tate normalization twist `ξ = -w_0 λ`, dominance preservation, and archimedean multiplier sign `μ(c_v) = -1`.
+2. `BreuilMezard.lemma_2_3_avoiding_eigenvalues` (§2): finite-field pigeonhole existence of `n` pairwise distinct nonzero elements with no ratio `q^{±1}` when `|k_0| > 3n` and `q ≠ 1`.
+3. `BreuilMezard.lemma_2_3_iwahori_coset_card` (§2): exact cardinality `|k_0|^{j(n - j)}` of the `j × (n - j)` upper-right block matrices over a finite field `k_0` (the identification with actual Iwahori right cosets `I t_j I / I` is not formalized).
+4. `BreuilMezard.lemma_2_3_iwahori_separation` (§2): injectivity of the `n!` ordered Iwahori Hecke eigenvalue tuples for pairwise distinct nonzero eigenvalues `α` and the double-coset exponent identity `2 j(n - j) - j(n - j) + j(1 - n) = j(1 - j)`.
+5. `BreuilMezard.lemma_2_3_localized_dim_one` (§2): on an `n!`-dimensional `F`-vector space, linear independence of `n!` nonzero simultaneous eigenfunctionals with pairwise distinct eigenvalue tuples and exact dimension `1` of the simultaneous eigenspace over `F` at any ordering `w_0 ∈ S_n` (the identification with a common residual Hecke localization is not formalized).
+6. `BreuilMezard.cycleEmbed_injective_and_reflects_effective` (§3.1): injectivity and effectivity/`CycleLE` reflection of `j(C) = C × A_0` for a nonzero effective cycle `A_0`.
+7. `BreuilMezard.inverseLimit_multi_factor_hom` (§3.2): unique multi-factor-compatible ring homomorphism `R_inf →+* InverseLimitRing R_fin trans` from compatible finite-level homomorphisms.
+8. `BreuilMezard.unitriangular_integral_inverse` (§3.3): determinant `1` and integral invertibility over `ℤ` of upper unitriangular integer matrices.
+9. `BreuilMezard.corollary_4_1_tensor_invertible` (§4): integral invertibility over `ℤ` of finite Kronecker (tensor) products of upper unitriangular integer matrices.
+10. `BreuilMezard.nakayama_quotient_nontrivial_iff` (§4): Nakayama nonvanishing `M / I M ≠ 0 ↔ M ≠ 0` for any finitely generated module `M` over a commutative local ring `R` and ideal `I ≤ m_R`.
+11. `BreuilMezard.regular_local_mcm_free_and_rank_eq_fibre` (§5, Stacks Tag 00NT): any finitely generated module `M` over a Noetherian local domain `R` whose maximal ideal is generated by an `M`-regular sequence is free over `R`, with generic rank `finrank_K (K ⊗_R M)` equal to residue fibre dimension `finrank_{k_R} (k_R ⊗_R M)`.
+12. `BreuilMezard.inertia_projector_rank_split` (§5): on a finite-dimensional vector space, a finite family of orthogonal idempotent projectors summing to `1` and commuting with `N` splits `rank(N^i) = ∑_τ rank(N^i ∘ proj τ)`.
+13. `BreuilMezard.lemma_5_2_rank_le_gcd` (§5): on a finite-dimensional space with `U N = q⁻¹ N U`, a spanning spectral set `S`, and `i ≥ 1`, generalized eigenspace shift bound `rank(N^i) ≤ g_i(U)` in arbitrary characteristic.
+14. `BreuilMezard.lemma_5_2_pure_strings_eq` (§5): nested-interval purity equality `rank(N^i) = g_i` for `i ≥ 1` and pure Weil–Deligne `q`-strings with additive `v` (`0 < v q`), common logarithmic endpoint sum `w` (midpoint `w / 2`), and spectral set `S` covering every string eigenvalue (specialized to `ℂ` with `v(x) = log ‖x‖` in `pure_strings_complex_norm`).
+15. `BreuilMezard.divAlg_mod_p_weight_is_residue_character` (§5): on an irreducible finite-dimensional mod `p` representation of a finite group `G` with normal `p`-subgroup `P` and `G / P ≃* k_D^×` over a splitting finite field `𝔽` of char `p`, `P` acts trivially, `dim_𝔽 V = 1`, and the action factors as a 1-dimensional character `χ : k_D^× →* 𝔽^×`.
+
+### Conditional deductions covering all 11 numbered results (18 comparison targets)
+
+All 11 numbered results are formalized as conditional deductions from structured, explicitly typed hypotheses in `BreuilMezard/Defs.lean` (zero custom axioms):
+- **Theorem 1.1** (`theorem_1_1_stack`, `theorem_1_1_framed`, `theorem_1_1_numerical`): derives the patching identity from Proposition 3.1 and exactness, derives effectivity of `[M(σ)]_h` from `ℕ`-valued module lengths, proves arbitrary-cycle framed pullback detection from prime-component atlas pullbacks, extracts `Z_σ` via `D⁻¹` over `ℤ`, and proves existence, effectivity, uniqueness, eqs. (1)–(3), and eq. (7) (`section_3_3_any_mod_p`).
+- **Lemma 2.1** (`lemma_2_1_globalization`): propagates unramifiedness away from `p`, `δ(c_v) = -1`, full `GL_n(k_0)` image over `G_{F(ζ_p)}`, and cuspidality (ruling out isobaric splitting via residual irreducibility) across two quadratic base changes, derives component-group unramifiedness `I_v ≤ G_F`, `4 ∣ [F^+ : ℚ]`, norm-triviality of `δ^n`, and `μ(c_v) = -1`.
+- **Lemma 2.2** (`lemma_2_2_prescribe`): proves from closedness and pure dimension that every maximal irreducible subset of the crystalline locus is an irreducible component of `PstSpec v`, verifies `μ(c_v) = -1`, and applies Dieulefait–Freitas and Bellovin–Gee.
+- **Lemma 2.3** (`lemma_2_3_ordered_localization`): combines eigenvalue avoidance, injectivity of lifted eigenvalues via reduction `red : O_E →+* k_0`, Hecke separation, Labesse trace spherical descent survival, and exact dimension `1` of the simultaneous eigenspace over `F` for the supplied eigenfunctionals at `w_0` (the identification with a common residual Hecke localization is not formalized).
+- **Proposition 3.1** (`proposition_3_1_patch`): constructs the multi-factor projective-limit ring homomorphism and a coherent inverse-limit patching thread via König's lemma on finite fibers, proves full generic support on all component tuples `(c_0, c_A)`, and derives eq. (6).
+- **Corollary 4.1** (`corollary_4_1_weights`): proves scalar residual Frobenius eigenvalue non-ratio, inverts the Kronecker product `D = ⨂_v d^{(v)}` over `ℤ` retaining `n!` in `ℤ` (never dividing by `n!` mod `p`), and applies Nakayama on the Noetherian char-`p` local ring `S_0 = S_∞/ϖ`.
+- **Lemma 5.2** (`lemma_5_2_pure_generic_monodromy`): combines inertia-projector rank splitting, the generic rank-gcd bound, pure nested-interval string equality, semicontinuity squeeze, summand rank constancy, and partition recovery from power ranks.
+- **Lemma 5.3** (`lemma_5_3_ranks`): proves `Module.Finite B (M_P)`, and for every supported component `D` proves finiteness of `B / p_D` over `S_∞`, existence of a lying-over prime `y` above `augPrime` via Mathlib Going-Up/Lying-Over, local freeness and equality of generic rank with residue fibre dimension on actual `Localization.AtPrime q_y` and `LocalizedModule q_y.primeCompl (M_P)` via Stacks Tag 00NT, and `Q(y) = Q(D)` via Lemma 5.2.
+- **Theorem 5.1** (`theorem_5_1_bound`, `theorem_5_1_vis`, `theorem_5_1_defect_and_equality`), **Section 5 compact-type independence** (`section_5_compact_type_independence`), **Corollary 5.4** (`corollary_5_4_exists`), and **Corollary 5.5** (`corollary_5_5_division_effective`, `corollary_5_5_division_bound`): derived from Lemma 5.3, Shotton Kostka unitriangularity and minimal-type positivity, `divAlg_mod_p_weight_is_residue_character`, and Dotto transfer.
+
+### What is assumed and what is not in Lean
+
+Mathlib does not yet formalize `p`-adic Hodge theory, Emerton–Gee stacks, Kisin framed deformation rings, Taylor–Wiles patching, or automorphic base change and definite unitary descent. Accordingly, the 18 conditional targets take explicit typed hypotheses in `BreuilMezard/Defs.lean` representing:
+1. **Cited published/public theorems:** `EG23` (§§4.8, 8.1, 8.3, Thms 6.4.4, 6.6.3), `EG14` (Prop 2.2.13, Lem 2.2.14, Appendix A, §§5.1–5.5), `GHS` (Ex 3.3.3, Def 3.3.4, Lem 3.3.5), `CEGGPS` (§2.1, §2.3, §2.8, Lem 2.5, Prop 2.10, Cor 2.11, Thm 3.7, Lems 4.14, 4.17–4.18, Thm 5.3, Cor A.2), `DG` (Thm 1), `BG` (Thm 5.2.1), `DF` (Thm 1.1, Hexagon `2612.04350v1`), `BLGGT` (Thm 2.1.1(2), Lems 2.2.2, 2.2.4), `BLGHT` (Lem 3.3), `Car` (Thm 1.1), `Car12` (Thm 1.2), `Kisin` (Thms 2.5.5, 2.7.6, Cor 2.7.7, Thms 3.3.4, 3.3.8), `Labesse` (Cor 5.3, Thms 4.2, 5.1, 5.4, 5.9), `EGH` (Lem 7.1.6), `Thorne` (Prop 7.1), `Shotton` (Thm 3.7(1), Prop 4.3, Thm 6.20, Cor 6.22), `Pyvovarov` (Lem 5.1, Props 5.4–5.5), `Allen` (Lem 1.1.3, Thm 1.2.7), `TY` (Lem 1.4), and `Dotto` (Def 3.4, Prop 3.6, Lem 5.1, Def 5.2, Thm 5.3).
+2. **Arithmetic-geometric realization bridges:** constructing actual number fields, Galois deformation rings, Emerton–Gee stacks, patched modules, and automorphic representations instantiating the typed interfaces in `BreuilMezard/Defs.lean` remains outside Lean. General potentially semistable equality remains open in the paper itself and is not claimed.
+
+`BreuilMezard/Proofs/NonVacuity.lean` exhibits concrete, nondegenerate inhabitants of every interface structure in `BreuilMezard/Defs.lean` (certifying logical consistency of the interfaces, without claiming arithmetic realization). See `CLAIM_MAP.tsv` and `AUDIT_NOTES.md` for the full declaration-by-declaration breakdown.
 
 ## How to verify
 
@@ -12,10 +58,10 @@ Install Lean through elan. Use Bash and Python 3. From this directory run
 bash scripts/check.sh
 ```
 
-The script checks the frozen statement hashes, scans proof sources, builds the library and comparison targets, and verifies all axiom reports against Lean's three standard axioms. A successful run ends with
+A successful run ends with
 
 ```text
-Checked 26 comparison targets and 53 supporting declarations against the three permitted axioms.
+Checked 33 comparison targets and 18 supporting declarations against the three permitted axioms.
 ```
 
 Copyright (C) Dave Goel 2026–now. Licensed under the Apache License 2.0. See LICENSE.

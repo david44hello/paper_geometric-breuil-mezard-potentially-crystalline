@@ -1,7 +1,7 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0. See LICENSE.
 module
-public import BreuilMezard.Defs.WeilDeligne
-public import BreuilMezard.Defs.Patching
+public import BreuilMezard.Defs
+public import BreuilMezard.Proofs.LinearAlg
 import Mathlib.Data.Finset.Card
 import Mathlib.Data.List.Perm.Basic
 import Mathlib.LinearAlgebra.Dimension.Constructions
@@ -9,17 +9,16 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
 /-!
-# Proofs for Section 5 (Lemmas 5.2 and 5.3): Weil–Deligne purity and ranks
+# Proofs for Section 5 (Lemma 5.2): Weil–Deligne purity and generic monodromy
 
 Unconditional Mathlib proofs of:
 - `lemma_5_2_rank_le_gcd_proof`: generalized eigenspace shift under `U N = q⁻¹ N U`
   giving `rank(N^i) ≤ g_i(U)`,
 - `lemma_5_2_pure_strings_eq_proof`: nested-interval purity equality
   `stringRankPow strings i = stringGcdDeg q strings S i` for pure `q`-strings,
-- `lemma_5_2_pure_generic_monodromy_proof`: semicontinuity squeeze, inertia-projector
-  splitting, and partition uniqueness from power ranks,
-- `lemma_5_3_ranks_proof`: generic rank formula `rank_D M_P = H_{P, Q(D)}` on supported
-  components via Lemma 5.2.
+- `lemma_5_2_pure_generic_monodromy_proof`: combines `inertia_projector_rank_split_proof`,
+  `lemma_5_2_rank_le_gcd_proof` at the generic point `η`, `lemma_5_2_pure_strings_eq_proof`
+  at the pure point `x`, semicontinuity squeeze, and partition uniqueness from power ranks.
 -/
 
 @[expose] public section
@@ -103,8 +102,7 @@ private lemma finrank_biSup_le_sum {K V ι : Type*} [Field K] [AddCommGroup V]
     Module.finrank K (↥(⨆ a ∈ S, P a : Submodule K V)) ≤
       ∑ a ∈ S, Module.finrank K (P a) := by
   induction S using Finset.induction with
-  | empty =>
-    simp
+  | empty => simp
   | @insert a s ha ih =>
     have hsup : (⨆ x ∈ insert a s, P x : Submodule K V) = P a ⊔ (⨆ x ∈ s, P x) := by
       simp [Finset.mem_insert, iSup_or, iSup_sup_eq]
@@ -157,8 +155,7 @@ private lemma log_val_inv_pow {K : Type*} [Field K] (v : Kˣ → ℝ)
     ∀ k : ℕ, v ((q⁻¹ : Kˣ) ^ k) = -(k : ℝ) * v q := by
   intro k
   induction k with
-  | zero =>
-    simp [log_val_one v hadd]
+  | zero => simp [log_val_one v hadd]
   | succ k ih =>
     rw [pow_succ, hadd, ih, log_val_inv v hadd q]
     push_cast
@@ -170,8 +167,7 @@ private lemma inv_pow_mul_injective {K : Type*} [Field K] (q : Kˣ) (v : Kˣ →
   intro k₁ k₂ h
   have hv := congrArg v h
   rw [hadd, hadd, log_val_inv_pow v hadd q k₁, log_val_inv_pow v hadd q k₂] at hv
-  have hcast : (k₁ : ℝ) = (k₂ : ℝ) := by
-    nlinarith
+  have hcast : (k₁ : ℝ) = (k₂ : ℝ) := by nlinarith
   exact Nat.cast_injective hcast
 
 /-- Section 5 (Lemma 5.2 pure nested-interval strings). For a pure family of
@@ -186,7 +182,6 @@ theorem lemma_5_2_pure_strings_eq_proof
     stringRankPow strings i = stringGcdDeg q strings S i := by
   classical
   obtain ⟨hv_add, hvq, hmid⟩ := hpure
-  -- Step 1: Double counting shows `stringRankPow strings i = ∑ α ∈ S, |{t | α ∈ s_t ∧ q^{-i} α ∈ s_t}|`.
   have hdouble :
       stringRankPow strings i =
         ∑ α ∈ S,
@@ -233,8 +228,6 @@ theorem lemma_5_2_pure_strings_eq_proof
         rw [pow_add, mul_assoc, mul_left_comm]
     rw [hset, Finset.card_image_of_injective _ (inv_pow_mul_injective q v hv_add hvq (strings t).head),
       Finset.card_range]
-  -- Step 2: By purity (nested intervals with common midpoint `w/2`), for every `α ∈ S`,
-  -- the two string sets at `α` and `q^{-i} α` are comparable by inclusion.
   rw [hdouble]
   unfold stringGcdDeg stringMult
   refine Finset.sum_congr rfl fun α _ => ?_
@@ -245,32 +238,26 @@ theorem lemma_5_2_pure_strings_eq_proof
       (Finset.univ.filter fun t : Fin m =>
         stringContains q (strings t) α ∧
           stringContains q (strings t) ((q⁻¹ : Kˣ) ^ i * α)) = A ∩ B := by
-    ext t
-    simp [A, B]
+    ext t; simp [A, B]
   rw [hinter]
   by_cases hcmp : w ≤ 2 * v α - (i : ℝ) * v q
-  · -- `A ⊆ B`
-    have hsub : A ⊆ B := by
+  · have hsub : A ⊆ B := by
       intro t ht
       simp only [A, B, Finset.mem_filter, Finset.mem_univ, true_and] at ht ⊢
       obtain ⟨k, hk, hα⟩ := ht
       rw [Finset.mem_range] at hk
       have hvα : v α = v (strings t).head - (k : ℝ) * v q := by
-        rw [← hα, hv_add, log_val_inv_pow v hv_add q k]
-        ring
+        rw [← hα, hv_add, log_val_inv_pow v hv_add q k]; ring
       have hmidt := hmid t
       have hlen_pos := (strings t).len_pos
       have hreal : ((2 * k + i : ℕ) : ℝ) * v q ≤ (((strings t).len - 1 : ℕ) : ℝ) * v q := by
-        push_cast
-        linarith
-      have hnat_real : ((2 * k + i : ℕ) : ℝ) ≤ (((strings t).len - 1 : ℕ) : ℝ) := by
-        nlinarith
+        push_cast; linarith
+      have hnat_real : ((2 * k + i : ℕ) : ℝ) ≤ (((strings t).len - 1 : ℕ) : ℝ) := by nlinarith
       have hnat : 2 * k + i ≤ (strings t).len - 1 := Nat.cast_le.mp hnat_real
       refine ⟨k + i, Finset.mem_range.mpr (by omega), ?_⟩
       rw [← hα, pow_add, mul_assoc, mul_left_comm]
     rw [Finset.inter_eq_left.mpr hsub, min_eq_left (Finset.card_le_card hsub)]
-  · -- `B ⊆ A`
-    have hcmp' : 2 * v α - (i : ℝ) * v q ≤ w := le_of_not_ge hcmp
+  · have hcmp' : 2 * v α - (i : ℝ) * v q ≤ w := le_of_not_ge hcmp
     have hsub : B ⊆ A := by
       intro t ht
       simp only [A, B, Finset.mem_filter, Finset.mem_univ, true_and] at ht ⊢
@@ -278,20 +265,16 @@ theorem lemma_5_2_pure_strings_eq_proof
       rw [Finset.mem_range] at hk'
       have hvα' : v α - (i : ℝ) * v q = v (strings t).head - (k' : ℝ) * v q := by
         have h1 : v ((q⁻¹ : Kˣ) ^ i * α) = v α - (i : ℝ) * v q := by
-          rw [hv_add, log_val_inv_pow v hv_add q i]
-          ring
+          rw [hv_add, log_val_inv_pow v hv_add q i]; ring
         have h2 : v ((q⁻¹ : Kˣ) ^ k' * (strings t).head) =
             v (strings t).head - (k' : ℝ) * v q := by
-          rw [hv_add, log_val_inv_pow v hv_add q k']
-          ring
+          rw [hv_add, log_val_inv_pow v hv_add q k']; ring
         rw [← h1, ← hα', h2]
       have hmidt := hmid t
       have hlen_pos := (strings t).len_pos
       have hreal : ((((strings t).len - 1) + i : ℕ) : ℝ) * v q ≤ ((2 * k' : ℕ) : ℝ) * v q := by
-        push_cast
-        linarith
-      have hnat_real : ((((strings t).len - 1) + i : ℕ) : ℝ) ≤ ((2 * k' : ℕ) : ℝ) := by
-        nlinarith
+        push_cast; linarith
+      have hnat_real : ((((strings t).len - 1) + i : ℕ) : ℝ) ≤ ((2 * k' : ℕ) : ℝ) := by nlinarith
       have hnat : (strings t).len - 1 + i ≤ 2 * k' := Nat.cast_le.mp hnat_real
       have hik : i ≤ k' := by omega
       refine ⟨k' - i, Finset.mem_range.mpr (by omega), ?_⟩
@@ -299,7 +282,7 @@ theorem lemma_5_2_pure_strings_eq_proof
       rw [← hα', ← mul_assoc, ← pow_add, Nat.add_sub_of_le hik]
     rw [Finset.inter_eq_right.mpr hsub, min_eq_right (Finset.card_le_card hsub)]
 
-/-! ### Part 3: Partition uniqueness from power ranks and Lemma 5.2 / 5.3 -/
+/-! ### Part 3: Partition uniqueness from power ranks and Lemma 5.2 -/
 
 private lemma powerRanks_step (P : List ℕ) (i : ℕ) :
     powerRanks P i = powerRanks P (i + 1) + (P.filter fun b => decide (i < b)).length := by
@@ -308,12 +291,10 @@ private lemma powerRanks_step (P : List ℕ) (i : ℕ) :
   | cons b bs ih =>
     simp only [powerRanks, List.map_cons, List.sum_cons, List.filter_cons] at ih ⊢
     by_cases h : i < b
-    · simp only [h, decide_true, ↓reduceIte, List.length_cons]
-      omega
-    · simp only [h, decide_false, Bool.false_eq_true, ↓reduceIte]
-      omega
+    · simp only [h, decide_true, ↓reduceIte, List.length_cons]; omega
+    · simp only [h, decide_false, Bool.false_eq_true, ↓reduceIte]; omega
 
-private lemma filter_gt_step (P : List ℕ) (k : ℕ) (hk : 1 ≤ k) :
+private lemma filter_gt_step (P : List ℕ) (k : ℕ) (_hk : 1 ≤ k) :
     (P.filter fun b => decide (k - 1 < b)).length =
       (P.filter fun b => decide (k < b)).length + P.count k := by
   induction P with
@@ -368,8 +349,9 @@ private lemma partition_eq_of_powerRanks_eq {P Q : List ℕ}
 /-- Lemma 5.2. A pure Weil–Deligne point on a component of the local generic
 fibre has the generic monodromy tuple of that component on every inertia constituent. -/
 theorem lemma_5_2_pure_generic_monodromy_proof
-    {K : Type*} [Field K] [DecidableEq K] {Inert : Type*} [Fintype Inert]
-    (d : PurePointData K Inert) :
+    {K Keta : Type*} [Field K] [DecidableEq K] [Field Keta]
+    {Inert : Type*} [Fintype Inert]
+    (d : PurePointCitedInputs K Keta Inert) :
     ∀ τ : Inert, d.Q_x τ = d.Q_eta τ := by
   intro τ
   refine partition_eq_of_powerRanks_eq (d.part_x τ) (d.part_eta τ) ?_
@@ -379,38 +361,36 @@ theorem lemma_5_2_pure_generic_monodromy_proof
     simpa [powerRanks] using d.mult_dim_eq τ
   | succ j =>
     have hi : 1 ≤ j + 1 := Nat.succ_le_succ (Nat.zero_le j)
-    have hpure_eq : d.rankX (j + 1) = d.gcdX (j + 1) := by
-      rw [d.pure_realizes_rank (j + 1) hi, d.pure_realizes_gcd (j + 1) hi]
+    -- Total ranks split over inertia projectors (proved in `LinearAlg.lean`)
+    have hsplit_x : Module.finrank K (LinearMap.range (d.projX.N ^ (j + 1))) =
+        ∑ τ' : Inert, Module.finrank K (LinearMap.range ((d.projX.N ^ (j + 1)).comp (d.projX.proj τ'))) :=
+      inertia_projector_rank_split_proof d.projX (j + 1)
+    have hsplit_eta : Module.finrank Keta (LinearMap.range (d.projEta.N ^ (j + 1))) =
+        ∑ τ' : Inert, Module.finrank Keta (LinearMap.range ((d.projEta.N ^ (j + 1)).comp (d.projEta.proj τ'))) :=
+      inertia_projector_rank_split_proof d.projEta (j + 1)
+    -- Squeeze: `rank(N_x^{j+1}) ≤ rank(N_η^{j+1}) ≤ g_{j+1}(η) ≤ g_{j+1}(x) = rank(N_x^{j+1})`
+    have hle_sum : Module.finrank K (LinearMap.range (d.projX.N ^ (j + 1))) ≤
+        Module.finrank Keta (LinearMap.range (d.projEta.N ^ (j + 1))) := by
+      rw [hsplit_x, hsplit_eta]
+      exact Finset.sum_le_sum fun τ' _ => d.semicont_inert (j + 1) τ'
+    have hle_gcd : Module.finrank Keta (LinearMap.range (d.projEta.N ^ (j + 1))) ≤
+        genEigenspaceGcd d.Ueta d.qEta d.Seta (j + 1) :=
+      lemma_5_2_rank_le_gcd_proof d.Ueta d.projEta.N d.qEta d.Seta d.eta_comm d.eta_split (j + 1) hi
+    have hgcd_le : genEigenspaceGcd d.Ueta d.qEta d.Seta (j + 1) ≤
+        stringGcdDeg d.q d.strings d.S (j + 1) :=
+      d.sylvester_gcd_semicont (j + 1) hi
+    have hpure_eq : Module.finrank K (LinearMap.range (d.projX.N ^ (j + 1))) =
+        stringGcdDeg d.q d.strings d.S (j + 1) := by
+      rw [d.frob_ss_rank (j + 1) hi]
       exact lemma_5_2_pure_strings_eq_proof d.q d.v d.w d.strings d.S
         d.pure d.support_covers (j + 1) hi
-    have hsum_le : d.rankX (j + 1) ≤ d.rankEta (j + 1) := by
-      rw [d.split_x (j + 1), d.split_eta (j + 1)]
-      exact Finset.sum_le_sum fun τ' _ => d.semicont_inert (j + 1) τ'
-    have hsum_eq : d.rankX (j + 1) = d.rankEta (j + 1) := by
-      have h1 := d.rank_le_gcd_eta (j + 1) hi
-      have h2 := d.gcd_semicont (j + 1) hi
+    have hsum_eq :
+        ∑ τ' : Inert, Module.finrank K (LinearMap.range ((d.projX.N ^ (j + 1)).comp (d.projX.proj τ'))) =
+        ∑ τ' : Inert, Module.finrank Keta (LinearMap.range ((d.projEta.N ^ (j + 1)).comp (d.projEta.proj τ'))) := by
       omega
-    rw [d.split_x (j + 1), d.split_eta (j + 1)] at hsum_eq
-    have hterm_eq :
-        d.dimInert τ * powerRanks (d.Q_x τ) (j + 1) =
-          d.dimInert τ * powerRanks (d.Q_eta τ) (j + 1) := by
-      have hall := (Finset.sum_eq_sum_iff_of_le (s := Finset.univ)
-        (fun τ' _ => d.semicont_inert (j + 1) τ')).mp hsum_eq
-      exact hall τ (Finset.mem_univ τ)
+    have hterm_eq := (Finset.sum_eq_sum_iff_of_le (s := Finset.univ)
+      (fun τ' _ => d.semicont_inert (j + 1) τ')).mp hsum_eq τ (Finset.mem_univ τ)
+    rw [d.isotypic_rank_x (j + 1) τ, d.isotypic_rank_eta (j + 1) τ] at hterm_eq
     exact Nat.eq_of_mul_eq_mul_left (d.dimInert_pos τ) hterm_eq
-
-/-- Lemma 5.3. Generic rank formula for `M_P` on each component `D` of `B`:
-`rank_D M_P = H_{P, Q(D)}` if `D` is supported and `0` otherwise. -/
-theorem lemma_5_3_ranks_proof
-    {K : Type*} [Field K] [DecidableEq K] {Inert : Type*} [Fintype Inert]
-    {MonTuple CompB : Type*}
-    (d : MonodromyRankInput K Inert MonTuple CompB) :
-    (∀ P D, d.supported D → d.rank P D = d.H P (d.Q_of D)) ∧
-    (∀ P D, ¬ d.supported D → d.rank P D = 0) := by
-  refine ⟨?_, d.rank_off_support⟩
-  intro P D hsupp
-  obtain ⟨pd, fibreDim, hrank, hfibre, hgeneric⟩ := d.augmentation_point D hsupp
-  have hQ : pd.Q_x = pd.Q_eta := funext (lemma_5_2_pure_generic_monodromy_proof pd)
-  rw [hrank P, hfibre P, hQ, hgeneric]
 
 end BreuilMezard

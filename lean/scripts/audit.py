@@ -18,8 +18,8 @@ def targets():
     with (ROOT / "CLAIM_MAP.tsv").open(encoding="utf-8", newline="") as source:
         names = [row["lean_declaration"] for row in csv.DictReader(source, delimiter="\t")]
     config = json.loads((ROOT / "comparator.json").read_text())
-    if len(names) != 26 or len(set(names)) != len(names) or names != config["theorem_names"]:
-        sys.exit("Check the ordered list of 26 distinct targets.")
+    if len(names) != 33 or len(set(names)) != len(names) or names != config["theorem_names"]:
+        sys.exit("Check the ordered list of 33 distinct targets.")
     if set(config["permitted_axioms"]) != STANDARD:
         sys.exit("Unexpected permitted axioms.")
     return names

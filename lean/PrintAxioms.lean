@@ -8,6 +8,14 @@ public import BreuilMezard
 #print axioms BreuilMezard.theorem_1_1_framed
 #check @BreuilMezard.theorem_1_1_numerical
 #print axioms BreuilMezard.theorem_1_1_numerical
+#check @BreuilMezard.lemma_2_1_globalization
+#print axioms BreuilMezard.lemma_2_1_globalization
+#check @BreuilMezard.lemma_2_2_prescribe
+#print axioms BreuilMezard.lemma_2_2_prescribe
+#check @BreuilMezard.lemma_2_3_ordered_localization
+#print axioms BreuilMezard.lemma_2_3_ordered_localization
+#check @BreuilMezard.proposition_3_1_patch
+#print axioms BreuilMezard.proposition_3_1_patch
 #check @BreuilMezard.corollary_4_1_weights
 #print axioms BreuilMezard.corollary_4_1_weights
 #check @BreuilMezard.theorem_5_1_bound
@@ -16,12 +24,10 @@ public import BreuilMezard
 #print axioms BreuilMezard.theorem_5_1_vis
 #check @BreuilMezard.theorem_5_1_defect_and_equality
 #print axioms BreuilMezard.theorem_5_1_defect_and_equality
-#check @BreuilMezard.section_5_compact_type_independence
-#print axioms BreuilMezard.section_5_compact_type_independence
-#check @BreuilMezard.lemma_5_2_rank_le_gcd
-#print axioms BreuilMezard.lemma_5_2_rank_le_gcd
-#check @BreuilMezard.lemma_5_2_pure_strings_eq
-#print axioms BreuilMezard.lemma_5_2_pure_strings_eq
+#check @BreuilMezard.lemma_5_2_pure_generic_monodromy
+#print axioms BreuilMezard.lemma_5_2_pure_generic_monodromy
+#check @BreuilMezard.lemma_5_3_ranks
+#print axioms BreuilMezard.lemma_5_3_ranks
 #check @BreuilMezard.corollary_5_4_exists
 #print axioms BreuilMezard.corollary_5_4_exists
 #check @BreuilMezard.corollary_5_5_division_effective

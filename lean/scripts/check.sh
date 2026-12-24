@@ -13,8 +13,8 @@ else
   status=$?
   if ((status != 1)); then exit "$status"; fi
 fi
-test "$(grep -c '^  sorry$' Challenge.lean)" = 26
-test "$(grep -ow 'sorry' Challenge.lean | wc -l)" = 26
+test "$(grep -c '^  sorry$' Challenge.lean)" = 33
+test "$(grep -ow 'sorry' Challenge.lean | wc -l)" = 33
 lake env lean --version
 lake build
 lake build Challenge Solution
